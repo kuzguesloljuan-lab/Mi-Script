@@ -1,0 +1,2450 @@
+-- ============================================================================
+-- GATEHUB X V1.3 // VERSIÓN FINAL CON AUDIO PERSONALIZADO EN BOTONES
+-- ============================================================================
+
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+local Lighting = game:GetService("Lighting")
+local Workspace = game:GetService("Workspace")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+local COLOR_NARANJA = Color3.fromRGB(230, 130, 40)
+local COLOR_FONDO_OSCURO = Color3.fromRGB(26, 26, 28)
+local COLOR_TARJETA = Color3.fromRGB(16, 16, 18)
+local ICONO_SCRIPTS_ID = "rbxassetid://80028569506821"
+local SONIDO_NOTIFICACION_ID = "rbxassetid://98007877177362"
+
+-- ============================================================================
+-- 🔊 FUNCIÓN DE REPRODUCCIÓN DE AUDIO (CON TU ID DE BOTÓN 18441519088)
+-- ============================================================================
+local function reproducirSonidoBoton()
+	task.spawn(function()
+		pcall(function()
+			local sound = Instance.new("Sound")
+			sound.SoundId = "rbxassetid://18441519088"
+			sound.Volume = 0.6
+			sound.Parent = Workspace
+			sound:Play()
+			sound.Ended:Connect(function()
+				sound:Destroy()
+			end)
+			task.delay(3, function()
+				if sound and sound.Parent then
+					sound:Destroy()
+				end
+			end)
+		end)
+	end)
+end
+
+local function reproducirSonidoNotificacion()
+	task.spawn(function()
+		pcall(function()
+			local sound = Instance.new("Sound")
+			sound.SoundId = SONIDO_NOTIFICACION_ID
+			sound.Volume = 0.7
+			sound.Parent = Workspace
+			sound:Play()
+			sound.Ended:Connect(function()
+				sound:Destroy()
+			end)
+			task.delay(4, function()
+				if sound and sound.Parent then
+					sound:Destroy()
+				end
+			end)
+		end)
+	end)
+end
+
+-- ============================================================================
+-- ⚙️ DETECTOR DE COMANDO -GH (UP JUST BASEPLATE)
+-- ============================================================================
+local function probarComandoGH(ghComando, esperaSegundos, loaderFn)
+	local remote = ReplicatedStorage:FindFirstChild("01_server")
+	if not remote or not remote:IsA("RemoteEvent") then
+		return false
+	end
+
+	local ok = pcall(function()
+		remote:FireServer("cmd", ghComando)
+	end)
+
+	if not ok then
+		return false
+	end
+
+	task.spawn(function()
+		task.wait(esperaSegundos or 3)
+		if loaderFn then
+			pcall(loaderFn)
+		end
+	end)
+
+	return true
+end
+
+-- ============================================================================
+-- 📁 TUS SCRIPTS
+-- ============================================================================
+local misArchivosDeScripts = {
+	{
+		nombreArchivo = "Nullwre hub v3",
+		descripcion = "Script UP Just a Baseplate",
+		codigo = function()
+			loadstring(game:HttpGet("https://rawscripts.net/raw/Just-a-baseplate.-Nullwre-hub-V3-16778"))()
+		end
+	},
+	{
+		nombreArchivo = "UTG gui Script",
+		descripcion = "fe universal",
+		codigo = function()
+			loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-UTG-mobile-227665"))()
+		end
+	},
+	{
+		nombreArchivo = "Uhhhhhh reanimate hub",
+		descripcion = "fe universal",
+		codigo = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/kuzguesloljuan-lab/Mi-Script/refs/heads/main/uhhhhhh%20awes%20fork.txt"))()
+		end
+	},
+	{
+		nombreArchivo = "Gelatekhub",
+		descripcion = "Script UP Just a Baseplate",
+		codigo = function()
+			loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Gelatek-hub-26438"))()
+		end
+	},
+	{
+		nombreArchivo = "Bytex hub",
+		descripcion = "Script UP Just a Baseplate",
+		codigo = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/matheusmunay2-lang/Testhun/refs/heads/main/Hubtest"))()
+		end
+	},
+	{
+		nombreArchivo = "FE 1x1x1x1 Forsaken",
+		descripcion = "FE universal",
+		codigo = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/MelonsStuff/FEVerse/refs/heads/main/OpenSource/1x1x1x1.luau"))()
+		end
+	},
+	{
+		nombreArchivo = "bsstHUB",
+		descripcion = "FE universal",
+		codigo = function()
+			loadstring(game:HttpGet("https://gist.githubusercontent.com/pepfre12/31f7b7f5eb373d072ea1fd54f5933e9e/raw/f2ee1583de69bbac978c911f20bb81492439d77c/bsstHUB"))()
+		end
+	},
+	{
+		nombreArchivo = "Laststar FE R6",
+		descripcion = "FE universal",
+		codigo = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/MANASMCPE/Laststar/refs/heads/main/LastStar.txt"))()
+		end
+	},
+	{
+		nombreArchivo = "R6 Star lol 👀",
+		descripcion = "FE universal",
+		codigo = function()
+			loadstring(game:HttpGet("https://pastefy.app/FebcDLCB/raw?t=" .. tick()))()
+		end
+	},
+	{
+		nombreArchivo = "[FE] COMMANDER V2 NEED",
+		descripcion = "FE universal",
+		codigo = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/kuzguesloljuan-lab/Mreyesxd/refs/heads/main/%5BFE%5D%20COMMANDER%20V2%20NEED"))()
+		end
+	},
+	{
+		nombreArchivo = "Pursuer 🦴",
+		descripcion = "FE universal",
+		codigo = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/franciscomilguel1802-ui/Pursuer-limb/refs/heads/main/Limb"))()
+		end
+	},
+	{
+		nombreArchivo = "Dummy estudio",
+		descripcion = "Script UP Just a Baseplate",
+		ghComando = "-gh 2309346267 3443038622 3656493304 4819740796 9867487176 9867481700 10775031176",
+		esperaGH = 3,
+		codigo = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/kuzguesloljuan-lab/Mi-Script/refs/heads/main/Dummy%20estudio"))()
+		end
+	},
+	{
+		nombreArchivo = "Maddox LC",
+		descripcion = "Script UP Just a Baseplate / Warning: GelatekReanimate executes first",
+		ghComando = "-gh 117311153426168,116940095199813,5593848751,5505301521,14763456943",
+		esperaGH = 3,
+		codigo = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/matheusmunay2-lang/Maddox-Lightning-Cannon/refs/heads/main/Maddox%20LC%20(%20Updated%20)(1)(Copy)"))()
+		end
+	},
+	{
+		nombreArchivo = "lightning cannon",
+		descripcion = "Script UP Just a Baseplate",
+		ghComando = "-gh 4623059912",
+		esperaGH = 3,
+		codigo = function()
+			loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-FE-lightning-cannon-1745"))()
+		end
+	},
+	{
+		nombreArchivo = "FE Soldier AI NPC ",
+		descripcion = "Script UP Just a Baseplate",
+		ghComando = "-gh 617605556 6470135113 48474313 4391384843 48474294 62724852 451220849 63690008 62234425",
+		esperaGH = 5,
+		codigo = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/kuzguesloljuan-lab/Mi-Script/refs/heads/main/FE%20Soldier%20AI"))()
+		end
+	},
+	{
+		nombreArchivo = "FE Samurai",
+		descripcion = "Script UP Just a Baseplate",
+		ghComando = "-gh 5870508493",
+		esperaGH = 5,
+		codigo = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/kuzguesloljuan-lab/Mi-Script/refs/heads/main/FE%20Samurai"))()
+		end
+	},
+	{
+		nombreArchivo = "FE Nullion",
+		descripcion = "Script UP Just a Baseplate",
+		ghComando = "-gh 4391384843 48474313 48474294 62724852 451220849 63690008  62234425",
+		esperaGH = 5,
+		codigo = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/kuzguesloljuan-lab/Mi-Script/refs/heads/main/FE%20Nullion"))()
+		end
+	},
+	{
+		nombreArchivo = "horizon LC v1",
+		descripcion = "Fe universal",
+		codigo = function()
+			loadstring(game:HttpGet("https://gist.githubusercontent.com/MelonsStuff/d022e498559cc0568d71487241159531/raw/c4e3d0ba4c958b136693c31a73adabef9ac7858c/LightningCannon.txt"))()
+		end
+	},
+	{
+		nombreArchivo = "fe rainbow king",
+		descripcion = "Script UP Just a Baseplate",
+		codigo = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/kuzguesloljuan-lab/Mi-Script/refs/heads/main/fe%20rainbow%20king"))()
+		end
+	},
+	{
+		nombreArchivo = "lightning cannon Fe local",
+		descripcion = "FE universal",
+		codigo = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/kuzguesloljuan-lab/Mi-Script/refs/heads/main/Lightning%20cannon%20use%20reanim%20(1)"))()
+		end
+	},
+	{
+		nombreArchivo = "FE Roblox Hammer",
+		descripcion = "Script UP Just a Baseplate",
+		ghComando = "-gh 48474313,4739580137",
+		esperaGH = 5,
+		codigo = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/kuzguesloljuan-lab/Mi-Script/refs/heads/main/Roblox%20Hammer"))()
+		end
+	},
+	{
+		nombreArchivo = "FE rainbow red king",
+		descripcion = "Script UP Just a Baseplate",
+		ghComando = "-gh 451220849, 62724852, 48474294, 2309346267, 253151806, 48474313, 10775031176, 9350274205",
+		esperaGH = 5,
+		codigo = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/kuzguesloljuan-lab/Mi-Script/refs/heads/main/V7R0KEvZ%20(1).txt"))()
+		end
+	},
+	{
+		nombreArchivo = "FE Aureate",
+		descripcion = "Script UP Just a Baseplate",
+		ghComando = "-gh 4794315940",
+		esperaGH = 5,
+		codigo = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/kuzguesloljuan-lab/Mi-Script/refs/heads/main/FeAureateScript"))()
+		end
+	},
+	{
+		nombreArchivo = "FE SpectrumGlitcher",
+		descripcion = "FE universal",
+		codigo = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/kuzguesloljuan-lab/Mi-Script/refs/heads/main/sr%20(1).txt"))()
+		end
+	},
+	{
+		nombreArchivo = "FE Dead Eye",
+		descripcion = "FE universal",
+		codigo = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/kuzguesloljuan-lab/Mi-Script/refs/heads/main/FEDaWardenByMelonNetlessNeeded"))()
+		end
+	},
+	{
+		nombreArchivo = "FE BurningHope",
+		descripcion = "FE universal",
+		codigo = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/ian49972/SCRIPTS/refs/heads/main/Burning%20Hope"))()
+		end
+	},
+	{
+		nombreArchivo = "FE Galacta",
+		descripcion = "FE universal",
+		codigo = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/kuzguesloljuan-lab/Mi-Script/refs/heads/main/FEGalactaByMelonNetlessNeeded"))()
+		end
+	},
+	{
+		nombreArchivo = "FE Star Glitcher",
+		descripcion = "FE universal",
+		codigo = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/kuzguesloljuan-lab/Mi-Script/refs/heads/main/FEScriptLea"))()
+		end
+	},
+	{
+		nombreArchivo = "FE Star Glitcher 2",
+		descripcion = "FE universal",
+		codigo = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/kuzguesloljuan-lab/Mi-Script/refs/heads/main/FEScriptLeaklol"))()
+		end
+	},
+	{
+		nombreArchivo = "FE Star Glitcher 3",
+		descripcion = "FE universal",
+		codigo = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/kuzguesloljuan-lab/Mi-Script/refs/heads/main/message%20(27).txt"))()
+		end
+	},
+	{
+		nombreArchivo = "FE ArmodoneGlitcher",
+		descripcion = "FE universal",
+		codigo = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/kuzguesloljuan-lab/Mi-Script/refs/heads/main/ArmodoneGlitcher"))()
+		end
+	},
+	{
+		nombreArchivo = "FE HexGlitcher local",
+		descripcion = "FE universal",
+		codigo = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/kuzguesloljuan-lab/Mi-Script/refs/heads/main/HexG"))()
+		end
+	},
+	{
+		nombreArchivo = "UTG gui",
+		descripcion = "FE universal",
+		codigo = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/Blukezz/UTG-V4/main/Script.lua"))()
+		end
+	},
+	{
+		nombreArchivo = "Star Glitcher 4",
+		descripcion = "FE universal",
+		codigo = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/kuzguesloljuan-lab/Mi-Script/refs/heads/main/message%20(6).txt"))()
+		end
+	},
+	{
+		nombreArchivo = "AchromoonicV7",
+		descripcion = "Script Fe universal",
+		codigo = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/kuzguesloljuan-lab/Mi-Script/refs/heads/main/Achromoonic.txt"))()
+		end
+	},
+	{
+		nombreArchivo = "Achromatic Glitcher",
+		descripcion = "Script UP Just a Baseplate",
+		codigo = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/kuzguesloljuan-lab/Mi-Script/refs/heads/main/Achromatic%20Glitcher"))()
+		end
+	},
+	{
+		nombreArchivo = "AchromaticFedora Glitcher",
+		descripcion = "Script UP Just a Baseplate",
+		codigo = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/kuzguesloljuan-lab/Mi-Script/refs/heads/main/FE%20Hat%20AchromaticFedora"))()
+		end
+	},
+	{
+		nombreArchivo = "[FE] Hotline",
+		descripcion = "FE universal",
+		codigo = function()
+			loadstring(game:HttpGet("https://pastebin.com/raw/YaB2h8BH"))()
+		end
+	},
+	{
+		nombreArchivo = "Syntax hub",
+		descripcion = "FE universal",
+		codigo = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/kuzguesloljuan-lab/Mi-Script/refs/heads/main/SyntaxReborn.txt"))()
+		end
+	},
+	{
+		nombreArchivo = "Ruin Emphasis",
+		descripcion = "FE universal",
+		codigo = function()
+			loadstring(game:HttpGet("https://gist.githubusercontent.com/pepfre12/c74df8cf218c3116f9e2e3dccc06b860/raw/45f28675339e7a757cbb6e4d91bb51b3468c29c5/RuinEmphasisFE",true))()
+		end
+	},
+	{
+		nombreArchivo = "Star Glitcher 5",
+		descripcion = "FE universal",
+		codigo = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/pepfre12/leaks/refs/heads/main/FEScriptLeak3"))()
+		end
+	},
+	{
+		nombreArchivo = "Gentleman",
+		descripcion = "FE universal",
+		codigo = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/kuzguesloljuan-lab/Mi-Script/refs/heads/main/Gentleman_KillBot_Converted_and_Not_FE__FIXED_.txt"))()
+		end
+	},
+	{
+		nombreArchivo = "FE Theos Dancezzzz gui Yuni",
+		descripcion = "universal fe Script Made by Yuni :3",
+		codigo = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/laiciaffo-Suirixa/Yunis-Scritps/refs/heads/main/Random/Stuff/Scripts/Yuni's%20Dances.lua"))()
+		end
+	},
+	{
+		nombreArchivo = "artfully show",
+		descripcion = "FE universal",
+		codigo = function()
+			loadstring(game:HttpGet("https://scriptblox.com/raw/Universal-Script-an-artfully-marvelous-show-205617"))()
+		end
+	},
+	{
+		nombreArchivo = "Star Glitcher",
+		descripcion = "FE universal Génesis Script",
+		codigo = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/GenesisFE/Genesis/main/Obfuscations/Star%20Glitcher"))()
+		end
+	},
+	{
+		nombreArchivo = "FE Dual Solaris v2",
+		descripcion = "FE universal",
+		codigo = function()
+			loadstring(game:HttpGet("https://scriptblox.com/raw/Universal-Script-Dual-Solaris-v2-by-White-Hat-244572"))()
+		end
+	},
+	{
+		nombreArchivo = "Guest666",
+		descripcion = "FE universal Made by melon",
+		codigo = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/MelonsStuff/FEVerse/refs/heads/main/PublicTests/Guest666.luau"))()
+		end
+	},
+	{
+		nombreArchivo = "maddoxlc local",
+		descripcion = "FE universal",
+		codigo = function()
+			loadstring(game:HttpGet("https://github.com/normalguy-v1/Lightning_Cannons/raw/refs/heads/main/lightning-cannons/Maddox/maddoxlc_FIX.lua"))()
+		end
+	},
+	{
+		nombreArchivo = "hlcv1 local",
+		descripcion = "FE universal",
+		codigo = function()
+			loadstring(game:HttpGet("https://github.com/normalguy-v1/Lightning_Cannons/raw/refs/heads/main/lightning-cannons/horizon-lightning-cannon/hlcv1.lua"))()
+		end
+	},
+	{
+		nombreArchivo = "lcv1 local",
+		descripcion = "FE universal",
+		codigo = function()
+			loadstring(game:HttpGet("https://github.com/normalguy-v1/Lightning_Cannons/raw/refs/heads/main/lightning-cannons/lcv1_lc_model.lua"))()
+		end
+	},
+	{
+		nombreArchivo = "TakeOver hub",
+		descripcion = "FE universal made by Tsuyiko",
+		codigo = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/kuzguesloljuan-lab/Mi-Script/refs/heads/main/%5BFREE%5D%20TakeOver%20FEVERSE%20v1.%20hub"))()
+		end
+	},
+	{
+		nombreArchivo = "FE Traveller v2",
+		descripcion = "Script UP Just a Baseplate",
+		codigo = function() 
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/matheusmunay2-lang/Traveller-v2-leak/refs/heads/main/Traveller%20V2.txt"))()
+		end
+	},
+	{
+		nombreArchivo = "GIX HUB",
+		descripcion = "fe universal",
+		codigo = function()
+			loadstring(game:HttpGet("https://rawscripts.net/raw/UP-Just-a-baseplate.-GIX-HUB-BY-SCRIPTERBLABLA-228976"))()
+		end
+	},
+	{
+		nombreArchivo = "John doe Forsaken local",
+		descripcion = "fe universal",
+		codigo = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/franciscomilguel1802-ui/John-doe/refs/heads/main/John%20doe%20Code"))()
+		end
+	},
+	{
+		nombreArchivo = "horizon LC V2",
+		descripcion = "fe universal",
+		codigo = function()
+			loadstring(game:HttpGet("https://github.com/normalguy-v1/Lightning_Cannons/raw/refs/heads/main/lightning-cannons/horizon-lightning-cannon/Converted/hlcv2%20beta.lua"))()
+		end
+	},
+	{
+		nombreArchivo = "Star Glitcher 6",
+		descripcion = "fe universal",
+		codigo = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/kuzguesloljuan-lab/Mi-Script/refs/heads/main/message-11.txt"))()
+		end
+	},
+	{
+		nombreArchivo = "lightning cannon sniper",
+		descripcion = "script de UP Just Baseplate",
+		codigo = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/kuzguesloljuan-lab/Mi-Script/refs/heads/main/Lightning%20cannon%20script%20again.%20This%20shit%20is%20probably%20gonna%20get%20stolen%20by%20a%20skid.txt"))()
+		end
+	},
+	{
+		nombreArchivo = "SnakeGlitcher",
+		descripcion = "script de UP Just Baseplate",
+		codigo = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/NoctaliaLua/SnakeGlitcher/refs/heads/main/Loader"))()
+		end
+	},
+	{
+		nombreArchivo = "Uhhhhhh Reanimate hub update",
+		descripcion = "script universal modified version by mxsynry",
+		codigo = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/mxsynry/Uhhhhhh/main/source/reanim.lua"))()
+		end
+	},
+	{
+		nombreArchivo = "c00kidd Forsaken",
+		descripcion = "script Melón ;(",
+		codigo = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/kuzguesloljuan-lab/Mi-Script/refs/heads/main/c00lkidd.luau%20(1).txt"))()
+		end
+	},
+	{
+		nombreArchivo = "Star Glitcher 7",
+		descripcion = "script universal",
+		codigo = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/kuzguesloljuan-lab/Mi-Script/refs/heads/main/message-36.txt"))()
+		end
+	},
+	{
+		nombreArchivo = "Star Glitcher 8",
+		descripcion = "script universal",
+		codigo = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/kuzguesloljuan-lab/Mi-Script/refs/heads/main/message-39.txt"))()
+		end
+	},
+	{
+		nombreArchivo = "Star Glitcher 9",
+		descripcion = "script universal",
+		codigo = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/kuzguesloljuan-lab/Mi-Script/refs/heads/main/message-49.txt"))()
+		end
+	},
+	{
+		nombreArchivo = "typicals banisher",
+		descripcion = "UP Just a Baseplate",
+		ghComando = "-gh 4623059912",
+		esperaGH = 5,
+		codigo = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/kuzguesloljuan-lab/Mi-Script/refs/heads/main/New%20Paste%201.txt"))()
+		end
+	},
+	{
+		nombreArchivo = "RuinEX FE",
+		descripcion = "FE universal",
+		codigo = function() 
+			loadstring(game:HttpGet("https://gist.githubusercontent.com/pepfre12/a0e638ffe60ca910dde6cf9354b31e15/raw/c5f4c31ab822a6a229e53a1223ee7dc8f55d9af4/RuinEXFE"))()
+		end
+	},
+	{
+		nombreArchivo = "HorizonLC V2 fixed local",
+		descripcion = "FE universal",
+		codigo = function() 
+			loadstring(game:HttpGet("https://github.com/normalguy-v1/Lightning_Cannons/raw/refs/heads/main/lightning-cannons/horizon-lightning-cannon/Converted/Horizon_LC_V2_keybinds_fixed.lua"))()
+		end
+	},
+	{
+		nombreArchivo = "Fe GelatekReanimate",
+		descripcion = "UP a Just Baseplate",
+		codigo = function() 
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/kuzguesloljuan-lab/Mi-Script/refs/heads/main/GelatekReanimate"))()
+		end
+	},
+	{
+		nombreArchivo = " FE MRWARE local",
+		descripcion = "FE universal",
+		codigo = function() 
+			loadstring(game:HttpGet('https://pastebin.com/raw/jiajj7LM'))()
+		end
+	},
+	{
+		nombreArchivo = "FE LCV1 SWITCHER",
+		descripcion = "UP Just a Baseplate",
+		codigo = function() 
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/normalguy-v1/RCD/refs/heads/main/LCV1/LCV1%20SWITCHER.lua"))()
+		end
+	},
+	{
+		nombreArchivo = "Road Roudge local",
+		descripcion = "fe universal",
+		codigo = function() 
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/melanie198686-tech/PendulumHub/refs/heads/main/Roadrogue.lua"))()
+		end
+	},
+	{
+		nombreArchivo = "Rifle Love Aiju local",
+		descripcion = "fe universal",
+		codigo = function() 
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/melanie198686-tech/PendulumHubV5/refs/heads/main/Aiju%20Love%20Trap%20Rifle.lua"))()
+		end
+	},
+	{
+		nombreArchivo = "Echo banisher local",
+		descripcion = "fe universal",
+		codigo = function() 
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/kuzguesloljuan-lab/Mi-Script/refs/heads/main/Echo%20banisher.lua.txt"))()
+		end
+	},
+	{
+		nombreArchivo = "Dummy estudio local",
+		descripcion = "fe universal",
+		codigo = function() 
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/kuzguesloljuan-lab/Mi-Script/refs/heads/main/message-42.txt"))()
+		end
+	},
+	{
+		nombreArchivo = "FE incension lol",
+		descripcion = "fe universal",
+		codigo = function() 
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/kuzguesloljuan-lab/Mi-Script/refs/heads/main/message-47.txt"))()
+		end
+	},
+	{
+		nombreArchivo = "FE Mortem",
+		descripcion = "fe universal",
+		codigo = function() 
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/kuzguesloljuan-lab/Mi-Script/refs/heads/main/message-51.txt"))()
+		end
+	},
+	{
+		nombreArchivo = "FE Star Glitcher Cruz",
+		descripcion = "fe universal",
+		codigo = function() 
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/kuzguesloljuan-lab/Mi-Script/refs/heads/main/message-53.txt"))()
+		end
+	},
+	{
+		nombreArchivo = "FE pandora local",
+		descripcion = "fe universal",
+		codigo = function() 
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/ian49972/SCRIPTS/refs/heads/main/pandora"))()
+		end
+	},
+	{
+		nombreArchivo = "FE Mr Bye bye local",
+		descripcion = "fe universal",
+		codigo = function() 
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/sharipovdaniyal81-hash/Mr-bye-bye/refs/heads/main/Mr%20bye%20bye"))()
+		end
+	},
+	{
+		nombreArchivo = "FE LC",
+		descripcion = "UP Just a Baseplate",
+		codigo = function()
+			local args = {"cmd", '-gh 4623059912'}
+			game:GetService("ReplicatedStorage"):WaitForChild("01_server"):FireServer(unpack(args))
+			task.wait(1)  
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/kuzguesloljuan-lab/Mi-Script/refs/heads/main/lcv2%20edit%20so%20it%20has%20horizon%20lc%20songs.lua%20(1).txt"))()
+		end
+	},
+	{
+		nombreArchivo = "Domain Hub",
+		descripcion = "Fe universal",
+		codigo = function()
+			loadstring(game:HttpGet("https://rawscripts.net/raw/Domain-Hub-V2-Open-Sourced_355"))()
+		end
+	}
+}
+
+-- ============================================================================
+-- INTERFAZ GRÁFICA PRINCIPAL
+-- ============================================================================
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "GateHubPanel"
+screenGui.ResetOnSpawn = false
+screenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+screenGui.Parent = playerGui
+
+local animarLineaNaranjaAparecer
+local animarLineaNaranjaDesaparecer
+local blurEfecto = Lighting:FindFirstChild("GateBlurEffect")
+local blurActivado = false
+
+local function crearEngraneIdentificacion(parent, sizePx, posUDim2, holeColor, zIdx, velocidad)
+	local baseZ = zIdx or 11
+	local gearHolder = Instance.new("Frame")
+	gearHolder.Size = UDim2.new(0, sizePx, 0, sizePx)
+	gearHolder.Position = posUDim2
+	gearHolder.BackgroundTransparency = 1
+	gearHolder.ZIndex = baseZ
+	gearHolder.Parent = parent
+
+	for rot = 0, 135, 45 do
+		local tooth = Instance.new("Frame")
+		tooth.Size = UDim2.new(0.24, 0, 1.04, 0)
+		tooth.AnchorPoint = Vector2.new(0.5, 0.5)
+		tooth.Position = UDim2.new(0.5, 0, 0.5, 0)
+		tooth.Rotation = rot
+		tooth.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+		tooth.BackgroundTransparency = holeColor and 0 or 1
+		tooth.BorderSizePixel = 0
+		tooth.ZIndex = baseZ
+		tooth.Parent = gearHolder
+		Instance.new("UICorner", tooth).CornerRadius = UDim.new(0.25, 0)
+	end
+
+	local ring = Instance.new("Frame")
+	ring.Size = UDim2.new(0.76, 0, 0.76, 0)
+	ring.AnchorPoint = Vector2.new(0.5, 0.5)
+	ring.Position = UDim2.new(0.5, 0, 0.5, 0)
+	ring.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+	ring.BorderSizePixel = 0
+	ring.ZIndex = baseZ
+	ring.Parent = gearHolder
+	Instance.new("UICorner", ring).CornerRadius = UDim.new(1, 0)
+
+	local hole = Instance.new("Frame")
+	hole.Size = UDim2.new(0.36, 0, 0.36, 0)
+	hole.AnchorPoint = Vector2.new(0.5, 0.5)
+	hole.Position = UDim2.new(0.5, 0, 0.5, 0)
+	hole.BackgroundColor3 = holeColor or Color3.fromRGB(16, 16, 18)
+	hole.BorderSizePixel = 0
+	hole.ZIndex = baseZ + 1
+	hole.Parent = gearHolder
+	Instance.new("UICorner", hole).CornerRadius = UDim.new(1, 0)
+
+	local anguloActual = 0
+	local vel = velocidad or 75
+	local conn
+	conn = RunService.RenderStepped:Connect(function(dt)
+		if gearHolder and gearHolder.Parent then
+			anguloActual = (anguloActual + dt * vel) % 360
+			gearHolder.Rotation = anguloActual
+		else
+			if conn then conn:Disconnect() end
+		end
+	end)
+
+	return gearHolder
+end
+
+-- ============================================================================
+-- 🔔 NOTIFICACIÓN CLÁSICA TRANSPARENTE CON IDENTIFICACIÓN Y TETO
+-- ============================================================================
+local function mostrarNotificacionHub(titulo, subtitulo, esAbajo)
+	task.spawn(function()
+		reproducirSonidoNotificacion()
+
+		local offsetY = esAbajo and -24 or -124
+		local posVisible = UDim2.new(1, -16, 1, offsetY)
+		local posOculta = UDim2.new(1, 260, 1, offsetY)
+
+		local notifFrame = Instance.new("Frame")
+		notifFrame.Size = UDim2.new(0, 238, 0, 58)
+		notifFrame.AnchorPoint = Vector2.new(1, 1)
+		notifFrame.Position = posOculta
+		notifFrame.BackgroundColor3 = Color3.fromRGB(16, 16, 18)
+		notifFrame.BackgroundTransparency = 0.52
+		notifFrame.BorderSizePixel = 0
+		notifFrame.ClipsDescendants = true
+		notifFrame.ZIndex = 40
+		notifFrame.Parent = screenGui
+
+		local notifCorner = Instance.new("UICorner")
+		notifCorner.CornerRadius = UDim.new(0, 6)
+		notifCorner.Parent = notifFrame
+
+		local notifStroke = Instance.new("UIStroke")
+		notifStroke.Color = Color3.fromRGB(255, 255, 255)
+		notifStroke.Thickness = 0.8
+		notifStroke.Transparency = 0.76
+		notifStroke.Parent = notifFrame
+
+		local notifAccentLine = Instance.new("Frame")
+		notifAccentLine.Size = UDim2.new(1, 0, 0, 2)
+		notifAccentLine.AnchorPoint = Vector2.new(0, 1)
+		notifAccentLine.Position = UDim2.new(0, 0, 1, 0)
+		notifAccentLine.BackgroundColor3 = COLOR_NARANJA
+		notifAccentLine.BackgroundTransparency = 0.15
+		notifAccentLine.BorderSizePixel = 0
+		notifAccentLine.ZIndex = 42
+		notifAccentLine.Parent = notifFrame
+
+		crearEngraneIdentificacion(notifFrame, 16, UDim2.new(1, -24, 0, 8), Color3.fromRGB(20, 20, 23), 42, 65)
+
+		local tetoImg = Instance.new("ImageLabel")
+		tetoImg.Size = UDim2.new(0, 44, 0, 44)
+		tetoImg.Position = UDim2.new(0, 7, 0.5, -22)
+		tetoImg.BackgroundTransparency = 1
+		tetoImg.Image = ICONO_SCRIPTS_ID
+		tetoImg.ScaleType = Enum.ScaleType.Fit
+		tetoImg.ZIndex = 41
+		tetoImg.Parent = notifFrame
+
+		local tetoCorner = Instance.new("UICorner")
+		tetoCorner.CornerRadius = UDim.new(0, 4)
+		tetoCorner.Parent = tetoImg
+
+		local notifTitle = Instance.new("TextLabel")
+		notifTitle.Size = UDim2.new(1, -84, 0, 19)
+		notifTitle.Position = UDim2.new(0, 57, 0, 8)
+		notifTitle.BackgroundTransparency = 1
+		notifTitle.Text = titulo or "Gatehub x V1.3"
+		notifTitle.TextColor3 = Color3.fromRGB(245, 245, 255)
+		notifTitle.Font = Enum.Font.GothamBold
+		notifTitle.TextSize = 12
+		notifTitle.TextXAlignment = Enum.TextXAlignment.Left
+		notifTitle.TextTruncate = Enum.TextTruncate.AtEnd
+		notifTitle.ZIndex = 41
+		notifTitle.Parent = notifFrame
+
+		local notifSub = Instance.new("TextLabel")
+		notifSub.Size = UDim2.new(1, -66, 0, 22)
+		notifSub.Position = UDim2.new(0, 57, 0, 27)
+		notifSub.BackgroundTransparency = 1
+		notifSub.Text = subtitulo or "Hub loaded successfully."
+		notifSub.TextColor3 = Color3.fromRGB(190, 190, 205)
+		notifSub.Font = Enum.Font.Gotham
+		notifSub.TextSize = 9.5
+		notifSub.TextXAlignment = Enum.TextXAlignment.Left
+		notifSub.TextYAlignment = Enum.TextYAlignment.Top
+		notifSub.TextWrapped = true
+		notifSub.ZIndex = 41
+		notifSub.Parent = notifFrame
+
+		TweenService:Create(
+			notifFrame,
+			TweenInfo.new(0.32, Enum.EasingStyle.Quint, Enum.EasingDirection.Out),
+			{Position = posVisible}
+		):Play()
+
+		task.wait(3.2)
+
+		if notifFrame and notifFrame.Parent then
+			local outTween = TweenService:Create(
+				notifFrame,
+				TweenInfo.new(0.28, Enum.EasingStyle.Quint, Enum.EasingDirection.In),
+				{Position = posOculta}
+			)
+			outTween:Play()
+			outTween.Completed:Connect(function()
+				if notifFrame and notifFrame.Parent then
+					notifFrame:Destroy()
+				end
+			end)
+		end
+	end)
+end
+
+-- ============================================================================
+-- 🔘 BOTÓN TRANSPARENTE INFERIOR CON RAYITA ANIMADA
+-- ============================================================================
+local toggleHubBtn = Instance.new("TextButton")
+toggleHubBtn.Size = UDim2.new(0, 140, 0, 28)
+toggleHubBtn.AnchorPoint = Vector2.new(0.5, 1)
+toggleHubBtn.Position = UDim2.new(0.5, 0, 1, -24)
+toggleHubBtn.BackgroundTransparency = 1
+toggleHubBtn.BorderSizePixel = 0
+toggleHubBtn.Text = "Close Gatehub"
+toggleHubBtn.TextColor3 = COLOR_NARANJA
+toggleHubBtn.Font = Enum.Font.GothamMedium
+toggleHubBtn.TextSize = 13
+toggleHubBtn.AutoButtonColor = false
+toggleHubBtn.Active = true
+toggleHubBtn.Draggable = false
+toggleHubBtn.ZIndex = 20
+toggleHubBtn.Parent = screenGui
+
+local rayitaInferior = Instance.new("Frame")
+rayitaInferior.Size = UDim2.new(0, 96, 0, 2)
+rayitaInferior.AnchorPoint = Vector2.new(0.5, 0)
+rayitaInferior.Position = UDim2.new(0.5, 0, 1, -2)
+rayitaInferior.BackgroundColor3 = COLOR_NARANJA
+rayitaInferior.BorderSizePixel = 0
+rayitaInferior.ZIndex = 21
+rayitaInferior.Parent = toggleHubBtn
+
+local rayitaCorner = Instance.new("UICorner")
+rayitaCorner.CornerRadius = UDim.new(1, 0)
+rayitaCorner.Parent = rayitaInferior
+
+local tweenRayitaInferior = nil
+
+local function animarRayitaToque(abierto)
+	if tweenRayitaInferior then
+		tweenRayitaInferior:Cancel()
+	end
+	if abierto then
+		rayitaInferior.Size = UDim2.new(0, 16, 0, 2)
+		rayitaInferior.BackgroundColor3 = COLOR_NARANJA
+		tweenRayitaInferior = TweenService:Create(
+			rayitaInferior,
+			TweenInfo.new(0.28, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut),
+			{Size = UDim2.new(0, 96, 0, 2)}
+		)
+		tweenRayitaInferior:Play()
+	else
+		rayitaInferior.Size = UDim2.new(0, 96, 0, 2)
+		rayitaInferior.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+		tweenRayitaInferior = TweenService:Create(
+			rayitaInferior,
+			TweenInfo.new(0.22, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut),
+			{Size = UDim2.new(0, 0, 0, 2)}
+		)
+		tweenRayitaInferior:Play()
+	end
+end
+
+local dragging, dragStart, startPos, moved = false, nil, nil, false
+
+toggleHubBtn.InputBegan:Connect(function(input)
+	if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+		dragging = true
+		moved = false
+		dragStart = input.Position
+		startPos = toggleHubBtn.Position
+		
+		input.Changed:Connect(function()
+			if input.UserInputState == Enum.UserInputState.End then
+				dragging = false
+			end
+		end)
+	end
+end)
+
+UserInputService.InputChanged:Connect(function(input)
+	if dragging and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
+		local delta = input.Position - dragStart
+		if delta.Magnitude > 6 then
+			moved = true
+		end
+		toggleHubBtn.Position = UDim2.new(
+			startPos.X.Scale, 
+			startPos.X.Offset + delta.X, 
+			startPos.Y.Scale, 
+			startPos.Y.Offset + delta.Y
+		)
+	end
+end)
+
+local mainFrame = Instance.new("Frame")
+mainFrame.Size = UDim2.new(0, 480, 0, 300)
+mainFrame.Position = UDim2.new(0.5, -240, 0.5, -150)
+mainFrame.BackgroundColor3 = COLOR_FONDO_OSCURO
+mainFrame.BorderSizePixel = 0
+mainFrame.Active = true
+mainFrame.Draggable = true
+mainFrame.ClipsDescendants = true
+mainFrame.ZIndex = 2
+mainFrame.Parent = screenGui
+
+local function cerrarHubEstatico()
+	reproducirSonidoBoton()
+	screenGui:Destroy()
+end
+
+local hubVisible = true
+
+toggleHubBtn.Activated:Connect(function()
+	if moved then return end
+	
+	hubVisible = not hubVisible
+	reproducirSonidoBoton()
+	
+	if hubVisible then
+		toggleHubBtn.Text = "Close Gatehub"
+		toggleHubBtn.TextColor3 = COLOR_NARANJA
+		mainFrame.Visible = true
+		animarRayitaToque(true)
+		if animarLineaNaranjaAparecer then
+			animarLineaNaranjaAparecer()
+		end
+	else
+		toggleHubBtn.Text = "Open Gatehub"
+		toggleHubBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+		if animarLineaNaranjaDesaparecer then
+			animarLineaNaranjaDesaparecer()
+		end
+		mainFrame.Visible = false
+		animarRayitaToque(false)
+	end
+end)
+
+-- ============================================================================
+-- BARRA SUPERIOR (TECHO DEL HUB)
+-- ============================================================================
+local topBar = Instance.new("Frame")
+topBar.Size = UDim2.new(1, 0, 0, 32)
+topBar.BackgroundColor3 = Color3.fromRGB(16, 16, 18)
+topBar.BorderSizePixel = 0
+topBar.ZIndex = 10
+topBar.Parent = mainFrame
+
+local toggleSidebarBtn = Instance.new("TextButton")
+toggleSidebarBtn.Size = UDim2.new(0, 30, 0, 32)
+toggleSidebarBtn.Position = UDim2.new(0, 10, 0, 0)
+toggleSidebarBtn.BackgroundTransparency = 1
+toggleSidebarBtn.Text = ""
+toggleSidebarBtn.ZIndex = 11
+toggleSidebarBtn.Parent = topBar
+
+local linesHolder = Instance.new("Frame")
+linesHolder.Size = UDim2.new(1, 0, 1, 0)
+linesHolder.BackgroundTransparency = 1
+linesHolder.AnchorPoint = Vector2.new(0.5, 0.5)
+linesHolder.Position = UDim2.new(0.5, 0, 0.5, 0)
+linesHolder.ZIndex = 11
+linesHolder.Parent = toggleSidebarBtn
+
+local line1 = Instance.new("Frame")
+line1.Size = UDim2.new(0, 16, 0, 2)
+line1.Position = UDim2.new(0.5, -8, 0, 9)
+line1.BackgroundColor3 = Color3.fromRGB(210, 210, 225)
+line1.BorderSizePixel = 0
+line1.ZIndex = 12
+line1.Parent = linesHolder
+
+local line2 = Instance.new("Frame")
+line2.Size = UDim2.new(0, 16, 0, 2)
+line2.Position = UDim2.new(0.5, -8, 0, 15)
+line2.BackgroundColor3 = Color3.fromRGB(210, 210, 225)
+line2.BorderSizePixel = 0
+line2.ZIndex = 12
+line2.Parent = linesHolder
+
+local line3 = Instance.new("Frame")
+line3.Size = UDim2.new(0, 16, 0, 2)
+line3.Position = UDim2.new(0.5, -8, 0, 21)
+line3.BackgroundColor3 = Color3.fromRGB(210, 210, 225)
+line3.BorderSizePixel = 0
+line3.ZIndex = 12
+line3.Parent = linesHolder
+
+local titleLabel = Instance.new("TextLabel")
+titleLabel.Size = UDim2.new(0, 250, 1, 0)
+titleLabel.Position = UDim2.new(0, 44, 0, 0)
+titleLabel.BackgroundTransparency = 1
+titleLabel.Text = "Gatehub x V1.3"
+titleLabel.TextColor3 = Color3.fromRGB(220, 220, 235)
+titleLabel.Font = Enum.Font.GothamBold
+titleLabel.TextSize = 12
+titleLabel.TextXAlignment = Enum.TextXAlignment.Left
+titleLabel.ZIndex = 11
+titleLabel.Parent = topBar
+
+local closeBtn = Instance.new("TextButton")
+closeBtn.Size = UDim2.new(0, 26, 0, 26)
+closeBtn.Position = UDim2.new(1, -30, 0.5, -13)
+closeBtn.BackgroundTransparency = 1
+closeBtn.Text = ""
+closeBtn.AutoButtonColor = false
+closeBtn.ZIndex = 11
+closeBtn.Parent = topBar
+
+local closeXHolder = Instance.new("Frame")
+closeXHolder.Size = UDim2.new(0, 12, 0, 12)
+closeXHolder.AnchorPoint = Vector2.new(0.5, 0.5)
+closeXHolder.Position = UDim2.new(0.5, 0, 0.5, 0)
+closeXHolder.BackgroundTransparency = 1
+closeXHolder.ZIndex = 12
+closeXHolder.Parent = closeBtn
+
+local closeStrokeA = Instance.new("Frame")
+closeStrokeA.Size = UDim2.new(1.24, 0, 0.16, 0)
+closeStrokeA.AnchorPoint = Vector2.new(0.5, 0.5)
+closeStrokeA.Position = UDim2.new(0.5, 0, 0.5, 0)
+closeStrokeA.Rotation = 45
+closeStrokeA.BackgroundColor3 = Color3.fromRGB(245, 245, 255)
+closeStrokeA.BorderSizePixel = 0
+closeStrokeA.ZIndex = 12
+closeStrokeA.Parent = closeXHolder
+Instance.new("UICorner", closeStrokeA).CornerRadius = UDim.new(1, 0)
+
+local closeStrokeB = Instance.new("Frame")
+closeStrokeB.Size = UDim2.new(1.24, 0, 0.16, 0)
+closeStrokeB.AnchorPoint = Vector2.new(0.5, 0.5)
+closeStrokeB.Position = UDim2.new(0.5, 0, 0.5, 0)
+closeStrokeB.Rotation = -45
+closeStrokeB.BackgroundColor3 = Color3.fromRGB(245, 245, 255)
+closeStrokeB.BorderSizePixel = 0
+closeStrokeB.ZIndex = 12
+closeStrokeB.Parent = closeXHolder
+Instance.new("UICorner", closeStrokeB).CornerRadius = UDim.new(1, 0)
+
+closeBtn.InputBegan:Connect(function(input)
+	if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+		TweenService:Create(closeStrokeA, TweenInfo.new(0.12), {BackgroundColor3 = COLOR_NARANJA}):Play()
+		TweenService:Create(closeStrokeB, TweenInfo.new(0.12), {BackgroundColor3 = COLOR_NARANJA}):Play()
+		TweenService:Create(closeXHolder, TweenInfo.new(0.12), {Size = UDim2.new(0, 10, 0, 10)}):Play()
+	end
+end)
+
+closeBtn.InputEnded:Connect(function(input)
+	if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+		TweenService:Create(closeStrokeA, TweenInfo.new(0.15), {BackgroundColor3 = Color3.fromRGB(245, 245, 255)}):Play()
+		TweenService:Create(closeStrokeB, TweenInfo.new(0.15), {BackgroundColor3 = Color3.fromRGB(245, 245, 255)}):Play()
+		TweenService:Create(closeXHolder, TweenInfo.new(0.15), {Size = UDim2.new(0, 12, 0, 12)}):Play()
+	end
+end)
+
+closeBtn.Activated:Connect(function()
+	cerrarHubEstatico()
+end)
+
+-- ============================================================================
+-- CONTENEDOR FIJO, OSCURECIMIENTO Y MENÚ LATERAL DESLIZANTE POR ENCIMA
+-- ============================================================================
+local container = Instance.new("Frame")
+container.Size = UDim2.new(1, 0, 1, -32)
+container.Position = UDim2.new(0, 0, 0, 32)
+container.BackgroundTransparency = 1
+container.ZIndex = 3
+container.Parent = mainFrame
+
+local menuOverlayDim = Instance.new("Frame")
+menuOverlayDim.Size = UDim2.new(1, 0, 1, 0)
+menuOverlayDim.Position = UDim2.new(0, 0, 0, 0)
+menuOverlayDim.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+menuOverlayDim.BackgroundTransparency = 1
+menuOverlayDim.BorderSizePixel = 0
+menuOverlayDim.Active = false
+menuOverlayDim.Visible = false
+menuOverlayDim.ZIndex = 12
+menuOverlayDim.Parent = container
+
+local sidebar = Instance.new("Frame")
+sidebar.Size = UDim2.new(0, 122, 1, -32)
+sidebar.Position = UDim2.new(0, -122, 0, 32)
+sidebar.BackgroundColor3 = Color3.fromRGB(21, 21, 27)
+sidebar.BorderSizePixel = 0
+sidebar.ClipsDescendants = true
+sidebar.ZIndex = 15
+sidebar.Parent = mainFrame
+
+local sidebarLayout = Instance.new("UIListLayout")
+sidebarLayout.SortOrder = Enum.SortOrder.LayoutOrder
+sidebarLayout.Padding = UDim.new(0, 3)
+sidebarLayout.Parent = sidebar
+
+local sidebarBlur = Lighting:FindFirstChild("MenuSidebarBlur")
+if not sidebarBlur then
+	sidebarBlur = Instance.new("BlurEffect")
+	sidebarBlur.Name = "MenuSidebarBlur"
+	sidebarBlur.Size = 0
+	sidebarBlur.Parent = Lighting
+end
+
+local sidebarAbierto = false
+local function actualizarEstadoMenuLateral(abierto)
+	sidebarAbierto = abierto
+	if sidebarAbierto then
+		menuOverlayDim.Visible = true
+		menuOverlayDim.Active = true
+		TweenService:Create(menuOverlayDim, TweenInfo.new(0.22, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+			BackgroundTransparency = 0.45
+		}):Play()
+		TweenService:Create(sidebarBlur, TweenInfo.new(0.22, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+			Size = blurActivado and 20 or 10
+		}):Play()
+		TweenService:Create(line1, TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {Position = UDim2.new(0.5, -8, 0, 15), Rotation = 45}):Play()
+		TweenService:Create(line2, TweenInfo.new(0.1, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {Transparency = 1}):Play()
+		TweenService:Create(line3, TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {Position = UDim2.new(0.5, -8, 0, 15), Rotation = -45}):Play()
+		TweenService:Create(sidebar, TweenInfo.new(0.22, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+			Position = UDim2.new(0, 0, 0, 32)
+		}):Play()
+	else
+		menuOverlayDim.Active = false
+		local dimTween = TweenService:Create(menuOverlayDim, TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {
+			BackgroundTransparency = 1
+		})
+		dimTween:Play()
+		dimTween.Completed:Connect(function()
+			if not sidebarAbierto then
+				menuOverlayDim.Visible = false
+			end
+		end)
+		TweenService:Create(sidebarBlur, TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {
+			Size = blurActivado and 15 or 0
+		}):Play()
+		TweenService:Create(line1, TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {Position = UDim2.new(0.5, -8, 0, 9), Rotation = 0}):Play()
+		TweenService:Create(line2, TweenInfo.new(0.16, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {Transparency = 0}):Play()
+		TweenService:Create(line3, TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {Position = UDim2.new(0.5, -8, 0, 21), Rotation = 0}):Play()
+		TweenService:Create(sidebar, TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {
+			Position = UDim2.new(0, -122, 0, 32)
+		}):Play()
+	end
+end
+
+toggleSidebarBtn.Activated:Connect(function()
+	reproducirSonidoBoton()
+	actualizarEstadoMenuLateral(not sidebarAbierto)
+end)
+
+local secciones = {}
+local lineasSeccion = {}
+local iconosBotonesSidebar = {}
+local botonActualSeleccionado = nil
+local seccionActual = nil
+
+local function crearIconoCasaCircular(parent, sizePx, posUDim2, zIdx)
+	local baseZ = zIdx or 4
+	local circle = Instance.new("Frame")
+	circle.Size = UDim2.new(0, sizePx, 0, sizePx)
+	circle.Position = posUDim2
+	circle.BackgroundColor3 = COLOR_NARANJA
+	circle.BorderSizePixel = 0
+	circle.ZIndex = baseZ
+	circle.Parent = parent
+
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = UDim.new(1, 0)
+	corner.Parent = circle
+
+	local chimney = Instance.new("Frame")
+	chimney.Size = UDim2.new(0.14, 0, 0.22, 0)
+	chimney.Position = UDim2.new(0.62, 0, 0.24, 0)
+	chimney.BackgroundColor3 = Color3.fromRGB(15, 15, 18)
+	chimney.BorderSizePixel = 0
+	chimney.ZIndex = baseZ + 1
+	chimney.Parent = circle
+
+	local roofHolder = Instance.new("Frame")
+	roofHolder.Size = UDim2.new(0.56, 0, 0.26, 0)
+	roofHolder.AnchorPoint = Vector2.new(0.5, 0)
+	roofHolder.Position = UDim2.new(0.5, 0, 0.26, 0)
+	roofHolder.BackgroundTransparency = 1
+	roofHolder.ZIndex = baseZ + 1
+	roofHolder.Parent = circle
+
+	local roofLeft = Instance.new("Frame")
+	roofLeft.Size = UDim2.new(0.62, 0, 0.22, 0)
+	roofLeft.AnchorPoint = Vector2.new(0.5, 0.5)
+	roofLeft.Position = UDim2.new(0.31, 0, 0.52, 0)
+	roofLeft.Rotation = -42
+	roofLeft.BackgroundColor3 = Color3.fromRGB(15, 15, 18)
+	roofLeft.BorderSizePixel = 0
+	roofLeft.ZIndex = baseZ + 1
+	roofLeft.Parent = roofHolder
+
+	local roofRight = Instance.new("Frame")
+	roofRight.Size = UDim2.new(0.62, 0, 0.22, 0)
+	roofRight.AnchorPoint = Vector2.new(0.5, 0.5)
+	roofRight.Position = UDim2.new(0.69, 0, 0.52, 0)
+	roofRight.Rotation = 42
+	roofRight.BackgroundColor3 = Color3.fromRGB(15, 15, 18)
+	roofRight.BorderSizePixel = 0
+	roofRight.ZIndex = baseZ + 1
+	roofRight.Parent = roofHolder
+
+	local body = Instance.new("Frame")
+	body.Size = UDim2.new(0.42, 0, 0.3, 0)
+	body.AnchorPoint = Vector2.new(0.5, 0)
+	body.Position = UDim2.new(0.5, 0, 0.44, 0)
+	body.BackgroundColor3 = Color3.fromRGB(15, 15, 18)
+	body.BorderSizePixel = 0
+	body.ZIndex = baseZ + 1
+	body.Parent = circle
+
+	local door = Instance.new("Frame")
+	door.Size = UDim2.new(0.32, 0, 0.55, 0)
+	door.AnchorPoint = Vector2.new(0.5, 1)
+	door.Position = UDim2.new(0.5, 0, 1, 0)
+	door.BackgroundColor3 = COLOR_NARANJA
+	door.BorderSizePixel = 0
+	door.ZIndex = baseZ + 2
+	door.Parent = body
+
+	return circle
+end
+
+local function crearIconoScriptsPequeno(parent, sizePx, posUDim2, zIdx)
+	local img = Instance.new("ImageLabel")
+	img.Size = UDim2.new(0, sizePx, 0, sizePx)
+	img.Position = posUDim2
+	img.BackgroundTransparency = 1
+	img.Image = ICONO_SCRIPTS_ID
+	img.ScaleType = Enum.ScaleType.Fit
+	img.ZIndex = zIdx or 4
+	img.Parent = parent
+
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = UDim.new(0, 4)
+	corner.Parent = img
+
+	return img
+end
+
+local function crearIconoLupa92861(parent, sizePx, posUDim2, colorTrazo, fondoColor, zIdx)
+	local baseZ = zIdx or 4
+	local trazoInicial = colorTrazo or Color3.fromRGB(240, 240, 248)
+	local fondo = fondoColor or Color3.fromRGB(16, 16, 18)
+
+	local lupaHolder = Instance.new("Frame")
+	lupaHolder.Size = UDim2.new(0, sizePx, 0, sizePx)
+	lupaHolder.AnchorPoint = Vector2.new(0.5, 0.5)
+	lupaHolder.Position = UDim2.new(posUDim2.X.Scale, posUDim2.X.Offset + sizePx * 0.5, posUDim2.Y.Scale, posUDim2.Y.Offset + sizePx * 0.5)
+	lupaHolder.BackgroundTransparency = 1
+	lupaHolder.ZIndex = baseZ
+	lupaHolder.Parent = parent
+
+	local lensOuter = Instance.new("Frame")
+	lensOuter.Size = UDim2.new(0.64, 0, 0.64, 0)
+	lensOuter.Position = UDim2.new(0.06, 0, 0.06, 0)
+	lensOuter.BackgroundColor3 = trazoInicial
+	lensOuter.BorderSizePixel = 0
+	lensOuter.ZIndex = baseZ
+	lensOuter.Parent = lupaHolder
+	Instance.new("UICorner", lensOuter).CornerRadius = UDim.new(1, 0)
+
+	local lensInner = Instance.new("Frame")
+	lensInner.Size = UDim2.new(0.66, 0, 0.66, 0)
+	lensInner.AnchorPoint = Vector2.new(0.5, 0.5)
+	lensInner.Position = UDim2.new(0.5, 0, 0.5, 0)
+	lensInner.BackgroundColor3 = fondo
+	lensInner.BorderSizePixel = 0
+	lensInner.ZIndex = baseZ + 1
+	lensInner.Parent = lensOuter
+	Instance.new("UICorner", lensInner).CornerRadius = UDim.new(1, 0)
+
+	local shineArc = Instance.new("Frame")
+	shineArc.Size = UDim2.new(0.46, 0, 0.11, 0)
+	shineArc.AnchorPoint = Vector2.new(0.5, 0.5)
+	shineArc.Position = UDim2.new(0.56, 0, 0.34, 0)
+	shineArc.Rotation = 38
+	shineArc.BackgroundColor3 = trazoInicial
+	shineArc.BackgroundTransparency = 0.25
+	shineArc.BorderSizePixel = 0
+	shineArc.ZIndex = baseZ + 2
+	shineArc.Parent = lensInner
+	Instance.new("UICorner", shineArc).CornerRadius = UDim.new(1, 0)
+
+	local collar = Instance.new("Frame")
+	collar.Size = UDim2.new(0.14, 0, 0.16, 0)
+	collar.AnchorPoint = Vector2.new(0.5, 0.5)
+	collar.Position = UDim2.new(0.57, 0, 0.57, 0)
+	collar.Rotation = 45
+	collar.BackgroundColor3 = trazoInicial
+	collar.BorderSizePixel = 0
+	collar.ZIndex = baseZ
+	collar.Parent = lupaHolder
+	Instance.new("UICorner", collar).CornerRadius = UDim.new(0.25, 0)
+
+	local handle = Instance.new("Frame")
+	handle.Size = UDim2.new(0.44, 0, 0.21, 0)
+	handle.AnchorPoint = Vector2.new(0.5, 0.5)
+	handle.Position = UDim2.new(0.76, 0, 0.76, 0)
+	handle.Rotation = 45
+	handle.BackgroundColor3 = trazoInicial
+	handle.BorderSizePixel = 0
+	handle.ZIndex = baseZ
+	handle.Parent = lupaHolder
+	Instance.new("UICorner", handle).CornerRadius = UDim.new(1, 0)
+
+	local function setColor(color)
+		lensOuter.BackgroundColor3 = color
+		shineArc.BackgroundColor3 = color
+		collar.BackgroundColor3 = color
+		handle.BackgroundColor3 = color
+	end
+
+	local function setPressed(pressed)
+		if pressed then
+			setColor(COLOR_NARANJA)
+			TweenService:Create(lupaHolder, TweenInfo.new(0.12), {
+				Size = UDim2.new(0, math.floor(sizePx * 0.84), 0, math.floor(sizePx * 0.84))
+			}):Play()
+		else
+			setColor(trazoInicial)
+			TweenService:Create(lupaHolder, TweenInfo.new(0.15), {
+				Size = UDim2.new(0, sizePx, 0, sizePx)
+			}):Play()
+		end
+	end
+
+	return {
+		holder = lupaHolder,
+		setPressed = setPressed,
+		setColor = setColor
+	}
+end
+
+local function crearIconoCodigoNaranja(parent, sizePx, posUDim2)
+	local codeHolder = Instance.new("Frame")
+	codeHolder.Size = UDim2.new(0, sizePx, 0, sizePx)
+	codeHolder.Position = posUDim2
+	codeHolder.BackgroundTransparency = 1
+	codeHolder.ZIndex = 4
+	codeHolder.Parent = parent
+
+	local leftTop = Instance.new("Frame")
+	leftTop.Size = UDim2.new(0.26, 0, 0.085, 0)
+	leftTop.AnchorPoint = Vector2.new(0.5, 0.5)
+	leftTop.Position = UDim2.new(0.24, 0, 0.415, 0)
+	leftTop.Rotation = -44
+	leftTop.BackgroundColor3 = COLOR_NARANJA
+	leftTop.BorderSizePixel = 0
+	leftTop.ZIndex = 4
+	leftTop.Parent = codeHolder
+	Instance.new("UICorner", leftTop).CornerRadius = UDim.new(1, 0)
+
+	local leftBottom = Instance.new("Frame")
+	leftBottom.Size = UDim2.new(0.26, 0, 0.085, 0)
+	leftBottom.AnchorPoint = Vector2.new(0.5, 0.5)
+	leftBottom.Position = UDim2.new(0.24, 0, 0.585, 0)
+	leftBottom.Rotation = 44
+	leftBottom.BackgroundColor3 = COLOR_NARANJA
+	leftBottom.BorderSizePixel = 0
+	leftBottom.ZIndex = 4
+	leftBottom.Parent = codeHolder
+	Instance.new("UICorner", leftBottom).CornerRadius = UDim.new(1, 0)
+
+	local slash = Instance.new("Frame")
+	slash.Size = UDim2.new(0.085, 0, 0.64, 0)
+	slash.AnchorPoint = Vector2.new(0.5, 0.5)
+	slash.Position = UDim2.new(0.5, 0, 0.5, 0)
+	slash.Rotation = 16
+	slash.BackgroundColor3 = COLOR_NARANJA
+	slash.BorderSizePixel = 0
+	slash.ZIndex = 4
+	slash.Parent = codeHolder
+	Instance.new("UICorner", slash).CornerRadius = UDim.new(1, 0)
+
+	local rightTop = Instance.new("Frame")
+	rightTop.Size = UDim2.new(0.26, 0, 0.085, 0)
+	rightTop.AnchorPoint = Vector2.new(0.5, 0.5)
+	rightTop.Position = UDim2.new(0.76, 0, 0.415, 0)
+	rightTop.Rotation = 44
+	rightTop.BackgroundColor3 = COLOR_NARANJA
+	rightTop.BorderSizePixel = 0
+	rightTop.ZIndex = 4
+	rightTop.Parent = codeHolder
+	Instance.new("UICorner", rightTop).CornerRadius = UDim.new(1, 0)
+
+	local rightBottom = Instance.new("Frame")
+	rightBottom.Size = UDim2.new(0.26, 0, 0.085, 0)
+	rightBottom.AnchorPoint = Vector2.new(0.5, 0.5)
+	rightBottom.Position = UDim2.new(0.76, 0, 0.585, 0)
+	rightBottom.Rotation = -44
+	rightBottom.BackgroundColor3 = COLOR_NARANJA
+	rightBottom.BorderSizePixel = 0
+	rightBottom.ZIndex = 4
+	rightBottom.Parent = codeHolder
+	Instance.new("UICorner", rightBottom).CornerRadius = UDim.new(1, 0)
+
+	return codeHolder
+end
+
+local function crearIconoHojaCredits(parent, sizePx, posUDim2, fondoColor)
+	local outer = Instance.new("Frame")
+	outer.Size = UDim2.new(0, sizePx, 0, sizePx)
+	outer.Position = posUDim2
+	outer.BackgroundColor3 = COLOR_NARANJA
+	outer.BorderSizePixel = 0
+	outer.ZIndex = 4
+	outer.Parent = parent
+	Instance.new("UICorner", outer).CornerRadius = UDim.new(0.22, 0)
+
+	local inner = Instance.new("Frame")
+	inner.Size = UDim2.new(0.72, 0, 0.72, 0)
+	inner.AnchorPoint = Vector2.new(0.5, 0.5)
+	inner.Position = UDim2.new(0.5, 0, 0.5, 0)
+	inner.BackgroundColor3 = fondoColor or COLOR_FONDO_OSCURO
+	inner.BorderSizePixel = 0
+	inner.ZIndex = 5
+	inner.Parent = outer
+	Instance.new("UICorner", inner).CornerRadius = UDim.new(0.16, 0)
+
+	local yPos = {0.24, 0.45, 0.66}
+	for _, y in ipairs(yPos) do
+		local line = Instance.new("Frame")
+		line.Size = UDim2.new(0.62, 0, 0.1, 0)
+		line.AnchorPoint = Vector2.new(0.5, 0.5)
+		line.Position = UDim2.new(0.5, 0, y, 0)
+		line.BackgroundColor3 = COLOR_NARANJA
+		line.BorderSizePixel = 0
+		line.ZIndex = 6
+		line.Parent = inner
+		Instance.new("UICorner", line).CornerRadius = UDim.new(1, 0)
+	end
+
+	return outer
+end
+
+local function crearIconoBurbujaInfo(parent, sizePx, posUDim2, fondoColor)
+	local holder = Instance.new("Frame")
+	holder.Size = UDim2.new(0, sizePx, 0, sizePx)
+	holder.Position = posUDim2
+	holder.BackgroundTransparency = 1
+	holder.ZIndex = 4
+	holder.Parent = parent
+
+	local bubbleOuter = Instance.new("Frame")
+	bubbleOuter.Size = UDim2.new(0.84, 0, 0.84, 0)
+	bubbleOuter.AnchorPoint = Vector2.new(0.45, 0.42)
+	bubbleOuter.Position = UDim2.new(0.45, 0, 0.42, 0)
+	bubbleOuter.BackgroundColor3 = COLOR_NARANJA
+	bubbleOuter.BorderSizePixel = 0
+	bubbleOuter.ZIndex = 4
+	bubbleOuter.Parent = holder
+	Instance.new("UICorner", bubbleOuter).CornerRadius = UDim.new(1, 0)
+
+	local tailOuter = Instance.new("Frame")
+	tailOuter.Size = UDim2.new(0.34, 0, 0.24, 0)
+	tailOuter.AnchorPoint = Vector2.new(0.5, 0.5)
+	tailOuter.Position = UDim2.new(0.74, 0, 0.78, 0)
+	tailOuter.Rotation = 26
+	tailOuter.BackgroundColor3 = COLOR_NARANJA
+	tailOuter.BorderSizePixel = 0
+	tailOuter.ZIndex = 4
+	tailOuter.Parent = holder
+	Instance.new("UICorner", tailOuter).CornerRadius = UDim.new(0.35, 0)
+
+	local bubbleInner = Instance.new("Frame")
+	bubbleInner.Size = UDim2.new(0.62, 0, 0.62, 0)
+	bubbleInner.AnchorPoint = Vector2.new(0.45, 0.42)
+	bubbleInner.Position = UDim2.new(0.45, 0, 0.42, 0)
+	bubbleInner.BackgroundColor3 = fondoColor or COLOR_FONDO_OSCURO
+	bubbleInner.BorderSizePixel = 0
+	bubbleInner.ZIndex = 5
+	bubbleInner.Parent = holder
+	Instance.new("UICorner", bubbleInner).CornerRadius = UDim.new(1, 0)
+
+	local tailInner = Instance.new("Frame")
+	tailInner.Size = UDim2.new(0.24, 0, 0.14, 0)
+	tailInner.AnchorPoint = Vector2.new(0.5, 0.5)
+	tailInner.Position = UDim2.new(0.71, 0, 0.74, 0)
+	tailInner.Rotation = 26
+	tailInner.BackgroundColor3 = fondoColor or COLOR_FONDO_OSCURO
+	tailInner.BorderSizePixel = 0
+	tailInner.ZIndex = 5
+	tailInner.Parent = holder
+	Instance.new("UICorner", tailInner).CornerRadius = UDim.new(0.35, 0)
+
+	return holder
+end
+
+local function crearIconoBlancoGiratorio(parent, sizePx, posUDim2, fondoColor)
+	local spinHolder = Instance.new("Frame")
+	spinHolder.Size = UDim2.new(0, sizePx, 0, sizePx)
+	spinHolder.Position = posUDim2
+	spinHolder.BackgroundTransparency = 1
+	spinHolder.ZIndex = 4
+	spinHolder.Parent = parent
+
+	for rot = 0, 135, 45 do
+		local tooth = Instance.new("Frame")
+		tooth.Size = UDim2.new(0.24, 0, 1.04, 0)
+		tooth.AnchorPoint = Vector2.new(0.5, 0.5)
+		tooth.Position = UDim2.new(0.5, 0, 0.5, 0)
+		tooth.Rotation = rot
+		tooth.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+		tooth.BorderSizePixel = 0
+		tooth.ZIndex = 4
+		tooth.Parent = spinHolder
+		Instance.new("UICorner", tooth).CornerRadius = UDim.new(0.25, 0)
+	end
+
+	local ring = Instance.new("Frame")
+	ring.Size = UDim2.new(0.76, 0, 0.76, 0)
+	ring.AnchorPoint = Vector2.new(0.5, 0.5)
+	ring.Position = UDim2.new(0.5, 0, 0.5, 0)
+	ring.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+	ring.BorderSizePixel = 0
+	ring.ZIndex = 4
+	ring.Parent = spinHolder
+	Instance.new("UICorner", ring).CornerRadius = UDim.new(1, 0)
+
+	local hole = Instance.new("Frame")
+	hole.Size = UDim2.new(0.36, 0, 0.36, 0)
+	hole.AnchorPoint = Vector2.new(0.5, 0.5)
+	hole.Position = UDim2.new(0.5, 0, 0.5, 0)
+	hole.BackgroundColor3 = fondoColor or COLOR_FONDO_OSCURO
+	hole.BorderSizePixel = 0
+	hole.ZIndex = 5
+	hole.Parent = spinHolder
+	Instance.new("UICorner", hole).CornerRadius = UDim.new(1, 0)
+
+	local anguloActual = 0
+	local conn
+	conn = RunService.RenderStepped:Connect(function(dt)
+		if spinHolder and spinHolder.Parent then
+			anguloActual = (anguloActual + dt * 90) % 360
+			spinHolder.Rotation = anguloActual
+		else
+			if conn then conn:Disconnect() end
+		end
+	end)
+
+	return spinHolder
+end
+
+local function crearIconoEngrane(parent, sizePx, posUDim2, zIdx)
+	local baseZ = zIdx or 4
+	local gearHolder = Instance.new("Frame")
+	gearHolder.Size = UDim2.new(0, sizePx, 0, sizePx)
+	gearHolder.Position = posUDim2
+	gearHolder.BackgroundTransparency = 1
+	gearHolder.ZIndex = baseZ
+	gearHolder.Parent = parent
+
+	local angulos = {0, 60, 120}
+	for _, rot in ipairs(angulos) do
+		local toothBar = Instance.new("Frame")
+		toothBar.Size = UDim2.new(0.28, 0, 0.92, 0)
+		toothBar.AnchorPoint = Vector2.new(0.5, 0.5)
+		toothBar.Position = UDim2.new(0.5, 0, 0.5, 0)
+		toothBar.Rotation = rot
+		toothBar.BackgroundColor3 = COLOR_NARANJA
+		toothBar.BorderSizePixel = 0
+		toothBar.ZIndex = baseZ
+		toothBar.Parent = gearHolder
+
+		local toothCorner = Instance.new("UICorner")
+		toothCorner.CornerRadius = UDim.new(0, 3)
+		toothCorner.Parent = toothBar
+	end
+
+	local outerRim = Instance.new("Frame")
+	outerRim.Size = UDim2.new(0.68, 0, 0.68, 0)
+	outerRim.AnchorPoint = Vector2.new(0.5, 0.5)
+	outerRim.Position = UDim2.new(0.5, 0, 0.5, 0)
+	outerRim.BackgroundColor3 = COLOR_NARANJA
+	outerRim.BorderSizePixel = 0
+	outerRim.ZIndex = baseZ
+	outerRim.Parent = gearHolder
+
+	local rimCorner = Instance.new("UICorner")
+	rimCorner.CornerRadius = UDim.new(1, 0)
+	rimCorner.Parent = outerRim
+
+	local centerHole = Instance.new("Frame")
+	centerHole.Size = UDim2.new(0.32, 0, 0.32, 0)
+	centerHole.AnchorPoint = Vector2.new(0.5, 0.5)
+	centerHole.Position = UDim2.new(0.5, 0, 0.5, 0)
+	centerHole.BackgroundColor3 = COLOR_FONDO_OSCURO
+	centerHole.BorderSizePixel = 0
+	centerHole.ZIndex = baseZ + 2
+	centerHole.Parent = gearHolder
+
+	local holeCorner = Instance.new("UICorner")
+	holeCorner.CornerRadius = UDim.new(1, 0)
+	holeCorner.Parent = centerHole
+
+	return gearHolder
+end
+
+local function crearSeccion(nombre)
+	local sec = Instance.new("ScrollingFrame")
+	sec.Name = nombre .. "Sec"
+	sec.Size = UDim2.new(1, 0, 1, 0)
+	sec.BackgroundTransparency = 1
+	sec.BorderSizePixel = 0
+	sec.Visible = false
+	sec.CanvasSize = UDim2.new(0, 0, 0, 340)
+	sec.AutomaticCanvasSize = Enum.AutomaticSize.Y
+	sec.ScrollBarThickness = 3
+	sec.ZIndex = 3
+	sec.Parent = container
+	
+	local layout = Instance.new("UIListLayout")
+	layout.SortOrder = Enum.SortOrder.LayoutOrder
+	layout.Padding = UDim.new(0, 8)
+	layout.Parent = sec
+	
+	local padding = Instance.new("UIPadding")
+	padding.PaddingTop = UDim.new(0, 16)
+	padding.PaddingLeft = UDim.new(0, 16)
+	padding.PaddingRight = UDim.new(0, 16)
+	padding.Parent = sec
+	
+	local headerContainer = Instance.new("Frame")
+	headerContainer.Size = UDim2.new(1, 0, 0, 42)
+	headerContainer.BackgroundTransparency = 1
+	headerContainer.LayoutOrder = -1
+	headerContainer.ZIndex = 4
+	headerContainer.Parent = sec
+
+	local tieneIconoHeader = (nombre == "Home" or nombre == "Scripts" or nombre == "Settings")
+	
+	local headerTitle = Instance.new("TextLabel")
+	headerTitle.Size = UDim2.new(1, tieneIconoHeader and -28 or 0, 0, 20)
+	headerTitle.Position = UDim2.new(0, tieneIconoHeader and 28 or 0, 0, 0)
+	headerTitle.BackgroundTransparency = 1
+	headerTitle.Text = string.upper(nombre)
+	headerTitle.TextColor3 = Color3.fromRGB(255, 255, 255)
+	headerTitle.Font = Enum.Font.GothamBold
+	headerTitle.TextSize = 13
+	headerTitle.TextXAlignment = Enum.TextXAlignment.Left
+	headerTitle.ZIndex = 4
+	headerTitle.Parent = headerContainer
+	
+	if nombre == "Home" then
+		crearIconoCasaCircular(headerContainer, 20, UDim2.new(0, 0, 0, 0), 4)
+	elseif nombre == "Scripts" then
+		crearIconoScriptsPequeno(headerContainer, 20, UDim2.new(0, 0, 0, 0), 4)
+	elseif nombre == "Settings" then
+		crearIconoEngrane(headerContainer, 20, UDim2.new(0, 0, 0, 0), 4)
+	end
+	
+	local headerLine = Instance.new("Frame")
+	headerLine.Size = UDim2.new(1, 0, 0, 1)
+	headerLine.Position = UDim2.new(0, 0, 0, 30)
+	headerLine.BackgroundColor3 = Color3.fromRGB(200, 200, 210)
+	headerLine.BorderSizePixel = 0
+	headerLine.ZIndex = 4
+	headerLine.Parent = headerContainer
+	Instance.new("UICorner", headerLine).CornerRadius = UDim.new(1, 0)
+	
+	lineasSeccion[nombre] = headerLine
+	secciones[nombre] = sec
+	return sec
+end
+
+local tweenLineaActual = nil
+
+local function animarLineaBlanca(linea)
+	if not linea then return end
+	if tweenLineaActual then
+		tweenLineaActual:Cancel()
+	end
+	linea.Size = UDim2.new(0.22, 0, 0, 1)
+	linea.BackgroundTransparency = 0.25
+	tweenLineaActual = TweenService:Create(
+		linea,
+		TweenInfo.new(0.75, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut),
+		{
+			Size = UDim2.new(1, 0, 0, 1),
+			BackgroundTransparency = 0
+		}
+	)
+	tweenLineaActual:Play()
+end
+
+local function animarEstiramientoBoton(boton)
+	if not boton then return end
+	local icono = iconosBotonesSidebar[boton]
+
+	boton.Size = UDim2.new(0.84, 0, 0, 34)
+	TweenService:Create(boton, TweenInfo.new(0.26, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+		Size = UDim2.new(1, 0, 0, 34)
+	}):Play()
+
+	if icono then
+		icono.Size = UDim2.new(0, 14, 0, 18)
+		TweenService:Create(icono, TweenInfo.new(0.24, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+			Size = UDim2.new(0, 18, 0, 18)
+		}):Play()
+	end
+end
+
+local function cambiarSeccion(nombre, boton)
+	reproducirSonidoBoton()
+	if seccionActual == nombre and botonActualSeleccionado == boton then
+		return
+	end
+	if seccionActual == "Home" and nombre ~= "Home" and animarLineaNaranjaDesaparecer then
+		animarLineaNaranjaDesaparecer()
+	end
+	seccionActual = nombre
+	for _, sec in pairs(secciones) do
+		sec.Visible = false
+	end
+	if secciones[nombre] then
+		secciones[nombre].Visible = true
+		animarLineaBlanca(lineasSeccion[nombre])
+	end
+	if nombre == "Home" and animarLineaNaranjaAparecer then
+		animarLineaNaranjaAparecer()
+	end
+	if botonActualSeleccionado then
+		botonActualSeleccionado.BackgroundColor3 = Color3.fromRGB(21, 21, 27)
+		botonActualSeleccionado.TextColor3 = Color3.fromRGB(215, 215, 230)
+		botonActualSeleccionado.Size = UDim2.new(1, 0, 0, 34)
+	end
+	botonActualSeleccionado = boton
+	boton.BackgroundColor3 = COLOR_NARANJA
+	boton.TextColor3 = Color3.fromRGB(255, 255, 255)
+	animarEstiramientoBoton(boton)
+end
+
+local function crearBotonSidebar(nombre, orden)
+	local btn = Instance.new("TextButton")
+	btn.Size = UDim2.new(1, 0, 0, 34)
+	btn.BackgroundColor3 = Color3.fromRGB(21, 21, 27)
+	btn.BorderSizePixel = 0
+	if nombre == "Home" or nombre == "Scripts" or nombre == "Settings" then
+		btn.Text = "          " .. nombre
+	else
+		btn.Text = "   " .. nombre
+	end
+	btn.TextColor3 = Color3.fromRGB(215, 215, 230)
+	btn.Font = Enum.Font.GothamMedium
+	btn.TextSize = 12
+	btn.TextXAlignment = Enum.TextXAlignment.Left
+	btn.LayoutOrder = orden
+	btn.ZIndex = 16
+	btn.Parent = sidebar
+
+	if nombre == "Home" then
+		iconosBotonesSidebar[btn] = crearIconoCasaCircular(btn, 18, UDim2.new(0, 10, 0.5, -9), 17)
+	elseif nombre == "Scripts" then
+		iconosBotonesSidebar[btn] = crearIconoScriptsPequeno(btn, 18, UDim2.new(0, 10, 0.5, -9), 17)
+	elseif nombre == "Settings" then
+		iconosBotonesSidebar[btn] = crearIconoEngrane(btn, 18, UDim2.new(0, 10, 0.5, -9), 17)
+	end
+	
+	btn.Activated:Connect(function()
+		cambiarSeccion(nombre, btn)
+	end)
+	return btn
+end
+
+-- ============================================================================
+-- SECCIÓN: HOME
+-- ============================================================================
+local homeSec = crearSeccion("Home")
+
+local welcomeWrapper = Instance.new("Frame")
+welcomeWrapper.Size = UDim2.new(1, 0, 0, 74)
+welcomeWrapper.BackgroundTransparency = 1
+welcomeWrapper.LayoutOrder = 1
+welcomeWrapper.ZIndex = 4
+welcomeWrapper.Parent = homeSec
+
+local welcomeMain = Instance.new("TextLabel")
+welcomeMain.Size = UDim2.new(1, 0, 0, 24)
+welcomeMain.Position = UDim2.new(0, 0, 0, 3)
+welcomeMain.BackgroundTransparency = 1
+welcomeMain.Text = "Gatehub x V1.3"
+welcomeMain.TextColor3 = Color3.fromRGB(238, 240, 255)
+welcomeMain.Font = Enum.Font.GothamMedium
+welcomeMain.TextSize = 16
+welcomeMain.TextXAlignment = Enum.TextXAlignment.Center
+welcomeMain.ZIndex = 4
+welcomeMain.Parent = welcomeWrapper
+
+local welcomeUnderline = Instance.new("Frame")
+welcomeUnderline.Size = UDim2.new(0, 128, 0, 2)
+welcomeUnderline.AnchorPoint = Vector2.new(0.5, 0)
+welcomeUnderline.Position = UDim2.new(0.5, 0, 0, 28)
+welcomeUnderline.BackgroundColor3 = COLOR_NARANJA
+welcomeUnderline.BorderSizePixel = 0
+welcomeUnderline.ZIndex = 4
+welcomeUnderline.Parent = welcomeWrapper
+
+local welcomeUnderlineCorner = Instance.new("UICorner")
+welcomeUnderlineCorner.CornerRadius = UDim.new(1, 0)
+welcomeUnderlineCorner.Parent = welcomeUnderline
+
+local tweenLineaNaranja = nil
+
+animarLineaNaranjaDesaparecer = function()
+	if tweenLineaNaranja then
+		tweenLineaNaranja:Cancel()
+	end
+	tweenLineaNaranja = TweenService:Create(
+		welcomeUnderline,
+		TweenInfo.new(0.25, Enum.EasingStyle.Quad, Enum.EasingDirection.InOut),
+		{
+			Size = UDim2.new(0, 0, 0, 2),
+			BackgroundTransparency = 1
+		}
+	)
+	tweenLineaNaranja:Play()
+end
+
+animarLineaNaranjaAparecer = function()
+	if tweenLineaNaranja then
+		tweenLineaNaranja:Cancel()
+	end
+	welcomeUnderline.Size = UDim2.new(0, 12, 0, 2)
+	welcomeUnderline.BackgroundTransparency = 1
+	tweenLineaNaranja = TweenService:Create(
+		welcomeUnderline,
+		TweenInfo.new(0.32, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+		{
+			Size = UDim2.new(0, 128, 0, 2),
+			BackgroundTransparency = 0
+		}
+	)
+	tweenLineaNaranja:Play()
+end
+
+local welcomeSub = Instance.new("TextLabel")
+welcomeSub.Size = UDim2.new(1, 0, 0, 36)
+welcomeSub.Position = UDim2.new(0, 0, 0, 34)
+welcomeSub.BackgroundTransparency = 1
+welcomeSub.Text = "Gatehub welcome scripts FE :D"
+welcomeSub.TextColor3 = Color3.fromRGB(160, 160, 175)
+welcomeSub.Font = Enum.Font.Gotham
+welcomeSub.TextSize = 11
+welcomeSub.TextXAlignment = Enum.TextXAlignment.Center
+welcomeSub.TextYAlignment = Enum.TextYAlignment.Top
+welcomeSub.TextWrapped = true
+welcomeSub.ZIndex = 4
+welcomeSub.Parent = welcomeWrapper
+
+local gridContainer = Instance.new("Frame")
+gridContainer.Size = UDim2.new(1, 0, 0, 140)
+gridContainer.BackgroundTransparency = 1
+gridContainer.LayoutOrder = 2
+gridContainer.ZIndex = 4
+gridContainer.Parent = homeSec
+
+local gridLayout = Instance.new("UIGridLayout")
+gridLayout.CellSize = UDim2.new(0.5, -6, 0, 64)
+gridLayout.CellPadding = UDim2.new(0, 12, 0, 12)
+gridLayout.SortOrder = Enum.SortOrder.LayoutOrder
+gridLayout.Parent = gridContainer
+
+local centerImageWrapper = Instance.new("Frame")
+centerImageWrapper.Size = UDim2.new(1, 0, 0, 68)
+centerImageWrapper.BackgroundTransparency = 1
+centerImageWrapper.LayoutOrder = 3
+centerImageWrapper.ZIndex = 4
+centerImageWrapper.Parent = homeSec
+
+local centerImage = Instance.new("ImageLabel")
+centerImage.Size = UDim2.new(0, 50, 0, 50)
+centerImage.AnchorPoint = Vector2.new(0.5, 0.5)
+centerImage.Position = UDim2.new(0.5, 0, 0.5, 0)
+centerImage.BackgroundTransparency = 1
+centerImage.Image = "rbxassetid://128946976819086"
+centerImage.ZIndex = 4
+centerImage.Parent = centerImageWrapper
+
+local imgCorner = Instance.new("UICorner")
+imgCorner.CornerRadius = UDim.new(0, 10)
+imgCorner.Parent = centerImage
+
+local rotacionActual = 0
+local conexionGiro
+conexionGiro = RunService.RenderStepped:Connect(function(dt)
+	if centerImage and centerImage.Parent then
+		rotacionActual = (rotacionActual + dt * 45) % 360
+		centerImage.Rotation = rotacionActual
+	else
+		if conexionGiro then conexionGiro:Disconnect() end
+	end
+end)
+
+-- Tarjeta 1: Scripts FE :3
+local cardScriptsFE = Instance.new("Frame")
+cardScriptsFE.Size = UDim2.new(0, 0, 0, 0)
+cardScriptsFE.BackgroundColor3 = COLOR_FONDO_OSCURO
+cardScriptsFE.BorderSizePixel = 0
+cardScriptsFE.LayoutOrder = 1
+cardScriptsFE.ZIndex = 4
+cardScriptsFE.Parent = gridContainer
+
+local cardScriptsFECorner = Instance.new("UICorner")
+cardScriptsFECorner.CornerRadius = UDim.new(0, 8)
+cardScriptsFECorner.Parent = cardScriptsFE
+
+crearIconoCodigoNaranja(cardScriptsFE, 22, UDim2.new(0, 14, 0.5, -11))
+
+local scriptsFELbl = Instance.new("TextLabel")
+scriptsFELbl.Size = UDim2.new(1, -44, 1, 0)
+scriptsFELbl.Position = UDim2.new(0, 42, 0, 0)
+scriptsFELbl.BackgroundTransparency = 1
+scriptsFELbl.Text = "Scripts FE :3"
+scriptsFELbl.TextColor3 = Color3.fromRGB(230, 230, 240)
+scriptsFELbl.Font = Enum.Font.GothamMedium
+scriptsFELbl.TextSize = 11
+scriptsFELbl.TextXAlignment = Enum.TextXAlignment.Left
+scriptsFELbl.TextYAlignment = Enum.TextYAlignment.Center
+scriptsFELbl.ZIndex = 4
+scriptsFELbl.Parent = cardScriptsFE
+
+crearIconoBlancoGiratorio(cardScriptsFE, 18, UDim2.new(0, 46, 1, -20), COLOR_FONDO_OSCURO)
+
+-- Tarjeta 2: credits
+local cardCredits = Instance.new("Frame")
+cardCredits.Size = UDim2.new(0, 0, 0, 0)
+cardCredits.BackgroundColor3 = COLOR_FONDO_OSCURO
+cardCredits.BorderSizePixel = 0
+cardCredits.LayoutOrder = 2
+cardCredits.ZIndex = 4
+cardCredits.Parent = gridContainer
+
+local cardCreditsCorner = Instance.new("UICorner")
+cardCreditsCorner.CornerRadius = UDim.new(0, 8)
+cardCreditsCorner.Parent = cardCredits
+
+crearIconoHojaCredits(cardCredits, 22, UDim2.new(0, 14, 0.5, -11), COLOR_FONDO_OSCURO)
+
+local creditsLbl = Instance.new("TextLabel")
+creditsLbl.Size = UDim2.new(1, -44, 1, 0)
+creditsLbl.Position = UDim2.new(0, 42, 0, 0)
+creditsLbl.BackgroundTransparency = 1
+creditsLbl.Text = "credits"
+creditsLbl.TextColor3 = Color3.fromRGB(230, 230, 240)
+creditsLbl.Font = Enum.Font.GothamMedium
+creditsLbl.TextSize = 11
+creditsLbl.TextXAlignment = Enum.TextXAlignment.Left
+creditsLbl.ZIndex = 4
+creditsLbl.Parent = cardCredits
+
+-- Tarjeta 3: sound staff XD
+local cardAudio = Instance.new("Frame")
+cardAudio.Size = UDim2.new(0, 0, 0, 0)
+cardAudio.BackgroundColor3 = COLOR_FONDO_OSCURO
+cardAudio.BorderSizePixel = 0
+cardAudio.LayoutOrder = 3
+cardAudio.ZIndex = 4
+cardAudio.Parent = gridContainer
+
+local cardAudioCorner = Instance.new("UICorner")
+cardAudioCorner.CornerRadius = UDim.new(0, 8)
+cardAudioCorner.Parent = cardAudio
+
+local audioIconImage = Instance.new("ImageLabel")
+audioIconImage.Size = UDim2.new(0, 22, 0, 22)
+audioIconImage.Position = UDim2.new(0, 14, 0.5, -11)
+audioIconImage.BackgroundTransparency = 0
+audioIconImage.Image = ICONO_SCRIPTS_ID
+audioIconImage.ZIndex = 4
+audioIconImage.Parent = cardAudio
+
+local audioLbl = Instance.new("TextLabel")
+audioLbl.Size = UDim2.new(1, -44, 1, 0)
+audioLbl.Position = UDim2.new(0, 42, 0, 0)
+audioLbl.BackgroundTransparency = 1
+audioLbl.Text = "sound staff XD"
+audioLbl.TextColor3 = Color3.fromRGB(230, 230, 240)
+audioLbl.Font = Enum.Font.GothamMedium
+audioLbl.TextSize = 11
+audioLbl.TextXAlignment = Enum.TextXAlignment.Left
+audioLbl.ZIndex = 4
+audioLbl.Parent = cardAudio
+
+-- Tarjeta 4: update information 👀
+local cardUpdateInfo = Instance.new("Frame")
+cardUpdateInfo.Size = UDim2.new(0, 0, 0, 0)
+cardUpdateInfo.BackgroundColor3 = COLOR_FONDO_OSCURO
+cardUpdateInfo.BorderSizePixel = 0
+cardUpdateInfo.LayoutOrder = 4
+cardUpdateInfo.ZIndex = 4
+cardUpdateInfo.Parent = gridContainer
+
+local cardUpdateInfoCorner = Instance.new("UICorner")
+cardUpdateInfoCorner.CornerRadius = UDim.new(0, 8)
+cardUpdateInfoCorner.Parent = cardUpdateInfo
+
+crearIconoBurbujaInfo(cardUpdateInfo, 22, UDim2.new(0, 14, 0.5, -11), COLOR_FONDO_OSCURO)
+
+local updateInfoLbl = Instance.new("TextLabel")
+updateInfoLbl.Size = UDim2.new(1, -44, 1, 0)
+updateInfoLbl.Position = UDim2.new(0, 42, 0, 0)
+updateInfoLbl.BackgroundTransparency = 1
+updateInfoLbl.Text = "update information 👀"
+updateInfoLbl.TextColor3 = Color3.fromRGB(230, 230, 240)
+updateInfoLbl.Font = Enum.Font.GothamMedium
+updateInfoLbl.TextSize = 11
+updateInfoLbl.TextXAlignment = Enum.TextXAlignment.Left
+updateInfoLbl.ZIndex = 4
+updateInfoLbl.Parent = cardUpdateInfo
+
+-- Avatar lateral
+local avatarImage = Instance.new("ImageLabel")
+avatarImage.Size = UDim2.new(0, 42, 0, 42)
+avatarImage.AnchorPoint = Vector2.new(0.5, 0)
+avatarImage.Position = UDim2.new(0.5, 0, 0, 14)
+avatarImage.BackgroundTransparency = 1
+avatarImage.Image = "rbxassetid://111943307163968"
+avatarImage.ZIndex = 16
+avatarImage.Parent = sidebar
+
+local avatarCorner = Instance.new("UICorner")
+avatarCorner.CornerRadius = UDim.new(1, 0)
+avatarCorner.Parent = avatarImage
+
+local avatarStroke = Instance.new("UIStroke")
+avatarStroke.Color = COLOR_NARANJA
+avatarStroke.Thickness = 1.5
+avatarStroke.Transparency = 0.3
+avatarStroke.Parent = avatarImage
+
+-- ============================================================================
+-- SECCIÓN: SCRIPTS
+-- ============================================================================
+local scriptsSec = crearSeccion("Scripts")
+
+local searchBarRow = Instance.new("Frame")
+searchBarRow.Size = UDim2.new(1, 0, 0, 34)
+searchBarRow.BackgroundTransparency = 1
+searchBarRow.LayoutOrder = 0
+searchBarRow.ZIndex = 4
+searchBarRow.Parent = scriptsSec
+
+local searchDrawer = Instance.new("Frame")
+searchDrawer.Size = UDim2.new(0, 34, 0, 34)
+searchDrawer.AnchorPoint = Vector2.new(1, 0)
+searchDrawer.Position = UDim2.new(1, 0, 0, 0)
+searchDrawer.BackgroundColor3 = COLOR_TARJETA
+searchDrawer.BorderSizePixel = 0
+searchDrawer.ClipsDescendants = true
+searchDrawer.ZIndex = 4
+searchDrawer.Parent = searchBarRow
+Instance.new("UICorner", searchDrawer).CornerRadius = UDim.new(0, 8)
+
+local searchDrawerStroke = Instance.new("UIStroke")
+searchDrawerStroke.Color = Color3.fromRGB(8, 8, 10)
+searchDrawerStroke.Thickness = 1.2
+searchDrawerStroke.Transparency = 0.15
+searchDrawerStroke.Parent = searchDrawer
+
+local searchInput = Instance.new("TextBox")
+searchInput.Size = UDim2.new(1, -42, 1, 0)
+searchInput.Position = UDim2.new(0, 10, 0, 0)
+searchInput.BackgroundTransparency = 1
+searchInput.Text = ""
+searchInput.PlaceholderText = "Type Here.."
+searchInput.PlaceholderColor3 = Color3.fromRGB(135, 135, 150)
+searchInput.TextColor3 = Color3.fromRGB(240, 240, 248)
+searchInput.TextTransparency = 1
+searchInput.Font = Enum.Font.GothamMedium
+searchInput.TextSize = 11
+searchInput.TextXAlignment = Enum.TextXAlignment.Left
+searchInput.ClearTextOnFocus = false
+searchInput.ZIndex = 5
+searchInput.Parent = searchDrawer
+
+local lupaBtn = Instance.new("TextButton")
+lupaBtn.Size = UDim2.new(0, 34, 0, 34)
+lupaBtn.AnchorPoint = Vector2.new(1, 0.5)
+lupaBtn.Position = UDim2.new(1, 0, 0.5, 0)
+lupaBtn.BackgroundTransparency = 1
+lupaBtn.Text = ""
+lupaBtn.AutoButtonColor = false
+lupaBtn.ZIndex = 6
+lupaBtn.Parent = searchDrawer
+
+local lupaIcono = crearIconoLupa92861(lupaBtn, 19, UDim2.new(0.5, -9.5, 0.5, -9.5), Color3.fromRGB(240, 240, 248), COLOR_TARJETA, 6)
+
+lupaBtn.InputBegan:Connect(function(input)
+	if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+		lupaIcono.setPressed(true)
+	end
+end)
+
+lupaBtn.InputEnded:Connect(function(input)
+	if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+		lupaIcono.setPressed(false)
+	end
+end)
+
+local tarjetasScripts = {}
+local barraBusquedaAbierta = false
+local tweenBarraBusqueda = nil
+
+local function filtrarScripts(texto)
+	local query = string.lower(string.gsub(texto or "", "^%s*(.-)%s*$", "%1"))
+	for _, entry in ipairs(tarjetasScripts) do
+		if query == "" then
+			entry.frame.Visible = true
+		else
+			local matchNombre = string.find(string.lower(entry.nombre), query, 1, true) ~= nil
+			local matchDesc = string.find(string.lower(entry.desc), query, 1, true) ~= nil
+			entry.frame.Visible = (matchNombre or matchDesc)
+		end
+	end
+end
+
+local function animarBarraBusqueda(abrir)
+	if tweenBarraBusqueda then
+		tweenBarraBusqueda:Cancel()
+	end
+	if abrir then
+		tweenBarraBusqueda = TweenService:Create(
+			searchDrawer,
+			TweenInfo.new(0.24, Enum.EasingStyle.Quint, Enum.EasingDirection.Out),
+			{Size = UDim2.new(1, 0, 0, 34)}
+		)
+		TweenService:Create(searchInput, TweenInfo.new(0.22), {TextTransparency = 0}):Play()
+		tweenBarraBusqueda:Play()
+		task.delay(0.12, function()
+			if barraBusquedaAbierta and searchInput and searchInput.Parent then
+				searchInput:CaptureFocus()
+			end
+		end)
+	else
+		searchInput.Text = ""
+		filtrarScripts("")
+		tweenBarraBusqueda = TweenService:Create(
+			searchDrawer,
+			TweenInfo.new(0.22, Enum.EasingStyle.Quint, Enum.EasingDirection.In),
+			{Size = UDim2.new(0, 34, 0, 34)}
+		)
+		TweenService:Create(searchInput, TweenInfo.new(0.12), {TextTransparency = 1}):Play()
+		tweenBarraBusqueda:Play()
+	end
+end
+
+lupaBtn.Activated:Connect(function()
+	reproducirSonidoBoton()
+	barraBusquedaAbierta = not barraBusquedaAbierta
+	animarBarraBusqueda(barraBusquedaAbierta)
+end)
+
+searchInput:GetPropertyChangedSignal("Text"):Connect(function()
+	filtrarScripts(searchInput.Text)
+end)
+
+for idx, archivo in ipairs(misArchivosDeScripts) do
+	local itemContainer = Instance.new("Frame")
+	itemContainer.Size = UDim2.new(1, 0, 0, 58)
+	itemContainer.BackgroundTransparency = 1
+	itemContainer.LayoutOrder = idx
+	itemContainer.ZIndex = 4
+	itemContainer.Parent = scriptsSec
+
+	table.insert(tarjetasScripts, {
+		frame = itemContainer,
+		nombre = archivo.nombreArchivo,
+		desc = archivo.descripcion
+	})
+	
+	local infoBox = Instance.new("Frame")
+	infoBox.Size = UDim2.new(1, -90, 1, 0)
+	infoBox.Position = UDim2.new(0, 0, 0, 0)
+	infoBox.BackgroundColor3 = COLOR_TARJETA
+	infoBox.BorderSizePixel = 0
+	infoBox.ClipsDescendants = true
+	infoBox.ZIndex = 4
+	infoBox.Parent = itemContainer
+	
+	local boxCorner = Instance.new("UICorner")
+	boxCorner.CornerRadius = UDim.new(0, 6)
+	boxCorner.Parent = infoBox
+
+	local infoStroke = Instance.new("UIStroke")
+	infoStroke.Color = Color3.fromRGB(7, 7, 9)
+	infoStroke.Thickness = 1.2
+	infoStroke.Transparency = 0.1
+	infoStroke.Parent = infoBox
+	
+	local titleLabel = Instance.new("TextLabel")
+	titleLabel.Size = UDim2.new(1, -16, 0, 22)
+	titleLabel.Position = UDim2.new(0, 8, 0, 3)
+	titleLabel.BackgroundTransparency = 1
+	titleLabel.Text = archivo.nombreArchivo
+	titleLabel.TextColor3 = Color3.fromRGB(240, 240, 245)
+	titleLabel.Font = Enum.Font.GothamBold
+	titleLabel.TextSize = 12
+	titleLabel.TextXAlignment = Enum.TextXAlignment.Left
+	titleLabel.ZIndex = 5
+	titleLabel.Parent = infoBox
+	
+	local orangeLine = Instance.new("Frame")
+	orangeLine.Size = UDim2.new(1, 0, 0, 1)
+	orangeLine.Position = UDim2.new(0, 0, 0, 26)
+	orangeLine.BackgroundColor3 = COLOR_NARANJA
+	orangeLine.BorderSizePixel = 0
+	orangeLine.ZIndex = 5
+	orangeLine.Parent = infoBox
+	
+	local descLabel = Instance.new("TextLabel")
+	descLabel.Size = UDim2.new(1, -16, 0, 26)
+	descLabel.Position = UDim2.new(0, 8, 0, 28)
+	descLabel.BackgroundTransparency = 1
+	descLabel.Text = archivo.descripcion
+	descLabel.TextColor3 = Color3.fromRGB(170, 170, 180)
+	descLabel.Font = Enum.Font.Gotham
+	descLabel.TextSize = 10
+	descLabel.TextXAlignment = Enum.TextXAlignment.Left
+	descLabel.TextYAlignment = Enum.TextYAlignment.Top
+	descLabel.TextWrapped = true
+	descLabel.ZIndex = 5
+	descLabel.Parent = infoBox
+	
+	local execBox = Instance.new("Frame")
+	execBox.Size = UDim2.new(0, 82, 1, 0)
+	execBox.Position = UDim2.new(1, -82, 0, 0)
+	execBox.BackgroundColor3 = COLOR_TARJETA
+	execBox.BorderSizePixel = 0
+	execBox.ZIndex = 4
+	execBox.Parent = itemContainer
+
+	local execCorner = Instance.new("UICorner")
+	execCorner.CornerRadius = UDim.new(0, 6)
+	execCorner.Parent = execBox
+
+	local execStroke = Instance.new("UIStroke")
+	execStroke.Color = Color3.fromRGB(7, 7, 9)
+	execStroke.Thickness = 1.2
+	execStroke.Transparency = 0.1
+	execStroke.Parent = execBox
+
+	local auraGlow = Instance.new("Frame")
+	auraGlow.Size = UDim2.new(1, 2, 0, 34)
+	auraGlow.Position = UDim2.new(0, -1, 0.5, -17)
+	auraGlow.BackgroundTransparency = 1
+	auraGlow.ZIndex = 4
+	auraGlow.Parent = execBox
+
+	local auraCorner = Instance.new("UICorner")
+	auraCorner.CornerRadius = UDim.new(0, 10)
+	auraCorner.Parent = auraGlow
+
+	local auraStroke = Instance.new("UIStroke")
+	auraStroke.Color = COLOR_NARANJA
+	auraStroke.Thickness = 1.8
+	auraStroke.Transparency = 1
+	auraStroke.Parent = auraGlow
+	
+	local execBtn = Instance.new("TextButton")
+	execBtn.Size = UDim2.new(1, -12, 0, 28)
+	execBtn.Position = UDim2.new(0, 6, 0.5, -14)
+	execBtn.BackgroundColor3 = COLOR_NARANJA
+	execBtn.BorderSizePixel = 0
+	execBtn.Text = "▶"
+	execBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+	execBtn.Font = Enum.Font.GothamBold
+	execBtn.TextSize = 12
+	execBtn.ZIndex = 5
+	execBtn.Parent = execBox
+	
+	local btnCorner = Instance.new("UICorner")
+	btnCorner.CornerRadius = UDim.new(0, 8)
+	btnCorner.Parent = execBtn
+
+	execBtn.InputBegan:Connect(function(input)
+		if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+			TweenService:Create(execBtn, TweenInfo.new(0.1), {BackgroundColor3 = Color3.fromRGB(255, 160, 60)}):Play()
+			TweenService:Create(auraStroke, TweenInfo.new(0.1), {Transparency = 0.2}):Play()
+		end
+	end)
+
+	execBtn.InputEnded:Connect(function(input)
+		if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+			TweenService:Create(execBtn, TweenInfo.new(0.2), {BackgroundColor3 = COLOR_NARANJA}):Play()
+			TweenService:Create(auraStroke, TweenInfo.new(0.2), {Transparency = 1}):Play()
+		end
+	end)
+
+	execBtn.Activated:Connect(function()
+		reproducirSonidoBoton()
+		if archivo.ghComando then
+			local funciona = probarComandoGH(archivo.ghComando, archivo.esperaGH, archivo.codigo)
+			if funciona then
+				mostrarNotificacionHub(archivo.nombreArchivo, "works putting on the accessories.. Loading script", true)
+			else
+				mostrarNotificacionHub(archivo.nombreArchivo, "You need to be on UP Just Baseplate", true)
+			end
+		else
+			mostrarNotificacionHub(archivo.nombreArchivo, "Executing script...", true)
+			if archivo.codigo then
+				pcall(archivo.codigo)
+			end
+		end
+	end)
+end
+
+-- ============================================================================
+-- SECCIÓN: SETTINGS
+-- ============================================================================
+local settingsSec = crearSeccion("Settings")
+
+local settingFrame = Instance.new("Frame")
+settingFrame.Size = UDim2.new(1, 0, 0, 46)
+settingFrame.BackgroundColor3 = Color3.fromRGB(23, 23, 29)
+settingFrame.BorderSizePixel = 0
+settingFrame.ZIndex = 4
+settingFrame.Parent = settingsSec
+
+local setCorner = Instance.new("UICorner")
+setCorner.CornerRadius = UDim.new(0, 8)
+setCorner.Parent = settingFrame
+
+local setLabel = Instance.new("TextLabel")
+setLabel.Size = UDim2.new(0.7, 0, 1, 0)
+setLabel.Position = UDim2.new(0, 14, 0, 0)
+setLabel.BackgroundTransparency = 1
+setLabel.Text = "Blur"
+setLabel.TextColor3 = Color3.fromRGB(245, 245, 255)
+setLabel.Font = Enum.Font.GothamMedium
+setLabel.TextSize = 12
+setLabel.TextXAlignment = Enum.TextXAlignment.Left
+setLabel.ZIndex = 5
+setLabel.Parent = settingFrame
+
+local toggleBtn = Instance.new("TextButton")
+toggleBtn.Size = UDim2.new(0, 44, 0, 22)
+toggleBtn.Position = UDim2.new(1, -54, 0.5, -11)
+toggleBtn.BackgroundColor3 = Color3.fromRGB(45, 45, 55)
+toggleBtn.BorderSizePixel = 0
+toggleBtn.Text = ""
+toggleBtn.ZIndex = 5
+toggleBtn.Parent = settingFrame
+
+local toggleCorner = Instance.new("UICorner")
+toggleCorner.CornerRadius = UDim.new(1, 0)
+toggleCorner.Parent = toggleBtn
+
+local circle = Instance.new("Frame")
+circle.Size = UDim2.new(0, 18, 0, 18)
+circle.Position = UDim2.new(0, 2, 0.5, -9)
+circle.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+circle.BorderSizePixel = 0
+circle.ZIndex = 6
+circle.Parent = toggleBtn
+
+local circleCorner = Instance.new("UICorner")
+circleCorner.CornerRadius = UDim.new(1, 0)
+circleCorner.Parent = circle
+
+toggleBtn.Activated:Connect(function()
+	reproducirSonidoBoton()
+	blurActivado = not blurActivado
+	if blurActivado then
+		TweenService:Create(toggleBtn, TweenInfo.new(0.2), {BackgroundColor3 = COLOR_NARANJA}):Play()
+		TweenService:Create(circle, TweenInfo.new(0.2), {Position = UDim2.new(1, -20, 0.5, -9)}):Play()
+		if not blurEfecto then
+			blurEfecto = Instance.new("BlurEffect")
+			blurEfecto.Name = "GateBlurEffect"
+			blurEfecto.Size = 15
+			blurEfecto.Parent = Lighting
+		end
+	else
+		TweenService:Create(toggleBtn, TweenInfo.new(0.2), {BackgroundColor3 = Color3.fromRGB(45, 45, 55)}):Play()
+		TweenService:Create(circle, TweenInfo.new(0.2), {Position = UDim2.new(0, 2, 0.5, -9)}):Play()
+		if blurEfecto then
+			blurEfecto:Destroy()
+			blurEfecto = nil
+		end
+	end
+	if sidebarBlur then
+		sidebarBlur.Size = sidebarAbierto and (blurActivado and 20 or 10) or (blurActivado and 15 or 0)
+	end
+end)
+
+-- Inicializar pestañas
+local btnHome = crearBotonSidebar("Home", 1)
+crearBotonSidebar("Scripts", 2)
+crearBotonSidebar("Settings", 3)
+
+cambiarSeccion("Home", btnHome)
+mostrarNotificacionHub("Gatehub x V1.3", "Hub loaded successfully.", false)
